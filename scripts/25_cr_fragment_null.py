@@ -13,6 +13,7 @@ Usage: python scripts/25_cr_fragment_null.py <Ensembl mouse GTF> <cr data dir> <
 """
 import sys, os, gzip, re
 import numpy as np, pandas as pd
+from scipy import stats
 
 gtf, D, out = sys.argv[1:4]
 TARGET = {"ENSMUST00000198139": "Adgrl2-209", "ENSMUST00000124117": "Adgrl3-219"}
@@ -51,7 +52,7 @@ def fractions(runs):
     cand = [c for c in cand_all if c in x.index]
     g = gt.loc[tx2g[cand]].values
     F = x.loc[cand] / np.where(g > 0, g, np.nan)
-    keep = (g.mean(1) >= 100) & (x.loc[cand].mean(1).values >= 10) & (F.mean(1).values >= 0.02)
+    keep = (g.mean(axis=1) >= 100) & (x.loc[cand].mean(axis=1).values >= 10) & (F.mean(axis=1).values >= 0.02)
     keep |= F.index.isin(list(TARGET))
     return F[keep].T.fillna(0)
 
@@ -79,7 +80,14 @@ for tis in ["Hypothalamus", "Hippocampus (posterior)", "Motor cortex"]:
 for tis in ["hypothalamus", "hippocampus"]:
     CON.append(("GSE289833 8-wk male", f"Fasted 18 h vs fed, {tis}", lambda s, t=tis: (s.gse == "GSE289833") & (s.tissue == t), "treatment", "fasted, 18h", []))
 
-rows, allt = [], []
+rows, allt, grows = [], [], []
+SYM = {}
+with gzip.open(gtf, "rt") as fh:
+    for l in fh:
+        if '\tgene\t' in l:
+            m = re.search(r'gene_name "([^"]+)"', l)
+            if m: SYM[m.group(1)] = re.search(r'gene_id "([^"]+)"', l).group(1)
+GENES_CHECK = ["Flrt1", "Flrt2", "Flrt3", "Adgrl2", "Adgrl3"]
 for ds, lab, sel, col, trt, cov in CON:
     d = S[sel(S)]
     if d[col].nunique() < 2 or len(d) < 5: print("skip", ds, lab, len(d)); continue
@@ -88,12 +96,23 @@ for ds, lab, sel, col, trt, cov in CON:
     t = pd.Series(tstat(F.values, Xd), index=F.columns)
     null = t.drop([c for c in TARGET if c in t.index]).dropna()
     allt.append(pd.DataFrame({"dataset": ds, "contrast": lab, "transcript": t.index, "t": t.values}))
+    x = X[list(d.index)]; gc = x.groupby(tx2g.reindex(x.index).values).sum(); gc = gc[gc.mean(axis=1) >= 20]
+    Lg = np.log2(gc / gc.sum() * 1e6 + 1); tg = pd.Series(tstat(Lg.values.T, Xd), index=Lg.index)
+    f209 = (x.loc["ENSMUST00000198139"] / gc.loc[SYM["Adgrl2"]]).values if SYM["Adgrl2"] in gc.index else None
+    for gname in GENES_CHECK:
+        e = SYM.get(gname)
+        if e not in tg.index: continue
+        r_ = stats.pearsonr(Lg.loc[e].values, f209) if f209 is not None else (np.nan, np.nan)
+        grows.append(dict(dataset=ds, contrast=lab, n=len(d), gene=gname, t=tg[e], pct_genome=(tg < tg[e]).mean(),
+                          log2fc=Lg.loc[e][(d[col] == trt).values].mean() - Lg.loc[e][(d[col] != trt).values].mean(),
+                          r_with_Adgrl2_209=r_[0], r_p=r_[1]))
     for c, nm in TARGET.items():
         if c in t.index:
             fr = F[c]; tr = (d[col] == trt).values
             rows.append(dict(dataset=ds, contrast=lab, n=len(d), isoform=nm, t=t[c], null_n=len(null), null_median=null.median(),
                              pct=(null < t[c]).mean(), frac_ref=fr[~tr].mean(), frac_trt=fr[tr].mean()))
 R = pd.DataFrame(rows); R.to_csv(out, sep="\t", index=False)
+pd.DataFrame(grows).to_csv(out.replace(".tsv", "_genes.tsv"), sep="\t", index=False)
 pd.concat(allt).to_csv(out.replace(".tsv", "_all_t.tsv"), sep="\t", index=False)
 pd.set_option("display.width", 220)
 print(R.to_string(index=False, float_format=lambda x: f"{x:.3g}"))
