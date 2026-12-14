@@ -15,7 +15,7 @@ plt.rcParams.update({"font.size": 8, "axes.linewidth": 0.6, "xtick.major.width":
 BOX = dict(widths=0.62, showfliers=False, patch_artist=True, whis=(2.5, 97.5), orientation="horizontal",
            boxprops=dict(facecolor="#e3e3e3", edgecolor="#8c8c8c", lw=0.6), medianprops=dict(color="#5a5a5a", lw=0.9),
            whiskerprops=dict(color="#8c8c8c", lw=0.6), capprops=dict(color="#8c8c8c", lw=0.6))
-RED, BLUE = "#c0392b", "#2471a3"
+RED, BLUE = "#c2185b", "#1f5fa8"  # magenta (ADGRL2), blue (ADGRL3)
 
 # ---- a: GTEx
 R = pd.read_csv(f"{T}/fragment_null_brain_age.tsv", sep="\t")

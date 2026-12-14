@@ -37,6 +37,36 @@ Scripts: `09_fragment_null_test.py` and `21_hfd_fragment_null.py` (statistics); 
 
 ---
 
+## Figure X — supplement. Short-isoform percentages and full-length : short ratios
+
+Files: `results/figures/fig_short_isoform_percent_ratio.{pdf,png}`; per-group medians in `results/tables/short_isoform_percent_ratio_summary.tsv`.
+Script: `30_fig_short_isoform_percent_ratio.py`.
+
+**Figure X—figure supplement 1. Short latrophilin isoforms make up a large, age-increasing share of *ADGRL2* and *ADGRL3* transcripts in human brain, and fasting lowers the *Adgrl2* short isoform in mouse hypothalamus.**
+
+**(a–d) GTEx v8 brain, 13 regions (2,642 samples).** Boxes show donors grouped by age: 20–49 y (light; n = 396), 50–59 y (medium; n = 775) and 60–79 y (dark; n = 1,471).
+**(a, b)** Short isoform as a percentage of all transcripts of the gene: *ADGRL2-212* (a, magenta) and *ADGRL3-201* (b, blue).
+**(c, d)** log2 ratio of full-length to short transcripts, for *ADGRL2* (c) and *ADGRL3* (d).
+- **Full-length:** sum of complete protein-coding models (no *_NF* tags), all starting in the 5′ half of the gene (12 *ADGRL2*, 14 *ADGRL3* models).
+- **Ratio:** log2((full-length + 0.5) / (short + 0.5)).
+- **Result:** the median short-isoform share rises from 59% (20–49 y) to 68% (60–79 y) for *ADGRL2* and from 69% to 75% for *ADGRL3* (medians across regions). Each age step lowers the full-length : short ratio.
+
+**(e–h) Mouse hypothalamus (GSE358479; low-fat (LFD) or high-fat diet (HFD), 6-h fast or 3-h refeeding; n = 7–8 per group, both sexes).** Light boxes and filled points are refed mice; dark boxes and open points are fasted mice.
+**(e, f)** *Adgrl2-209* (e) and *Adgrl3-219* (f) as a percentage of gene counts.
+**(g, h)** log2(full-length / short) counts.
+- **Full-length:** complete protein-coding models starting in the 5′ half of the gene (Ensembl 114).
+- **Panel g:** one LFD-fasted mouse with near-zero *Adgrl2-209* counts (ratio 13.4) is plotted at the axis edge (arrow).
+- **Result:** *Adgrl2-209* is 5.4% (LFD) and 4.2% (HFD) of *Adgrl2* in refed mice and drops to 3.4% and 2.6% after fasting; *Adgrl3-219* stays at 7–8%.
+
+Boxes, interquartile range; centre line, median; whiskers, 2.5th–97.5th percentiles. Statistics for these comparisons are in Figure X.
+
+### Notes for the authors (not part of the legend)
+- **Human and mouse percentages are on different scales.** The GTEx short-isoform shares (50–75%) are far higher than in mouse (3–8%). RSEM assigns reads from the shared 3′ exons to the short model in GTEx. Use the human values as a relative index: the change with age is interpretable, the absolute level is not.
+- **Ratio vs percentage.** The ratio leaves out minor models (retained-intron, processed transcripts and other fragments), so it is not simply the inverse of the percentage. Both move in the same direction.
+- **Colours** are now magenta (*ADGRL2*) and blue (*ADGRL3*) here and in Figure X.
+
+---
+
 ## Figure Y. *FLRT2* and the short *ADGRL2* isoform in brain ageing and fasting
 
 File: `results/figures/fig7_flrt2_short_isoform.{png,pdf}` (scripts 26, 27).
