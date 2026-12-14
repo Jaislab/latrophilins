@@ -1,4 +1,9 @@
-"""Short-isoform (7TM/C-tail-region) signal for ADGRL2 in human obesity RNA-seq, from Snaptron splice-junction counts.
+"""Short-isoform (7TM/C-tail-region) signal for ADGRL2 and ADGRL3 in human obesity RNA-seq, from Snaptron junction counts.
+
+ADGRL3-201 (GAIN + 7TM + C-tail) has the same architecture as ADGRL2-212: it starts 10 bp inside a full-length exon
+(61895741 vs 61895731), so its index is built the same way. Its one annotated-unique junction (61909746-61934839) skips a
+39-bp exon (61912719-61912757) included by almost all full-length models; that skip PSI is reported as a 201-type marker.
+For ADGRL2 the marker is inclusion of the 18-bp C-tail micro-exon (not short-specific; full-length models carry it too).
 
 No junction is unique to the short ADGRL2 isoform (ADGRL2-212 starts inside an exon shared with full length, and its
 18-bp micro-exon also occurs in full-length models), so the signal is the excess of C-terminal over N-terminal junction
@@ -99,15 +104,28 @@ def region_index(J, five, three):
     return np.log2((X[t_].mean(0) + 0.5) / (X[f_].mean(0) + 0.5)), X[f_].mean(0), X[t_].mean(0)
 
 
-idx = {}
-J = [j for j in junctions("chr1:81300000-81995000") if j["strand"] == "+"]
-three = [(j["start"], j["end"]) in C_INTRONS for j in J]
-five = [j["end"] < SHORT_START and not (j["start"], j["end"]) in C_ALT for j in J]
-r = region_index(J, five, three)
-idx["ADGRL2"] = r[0]
-adg_n, adg_c = r[1], r[2]
-micro_in = matrix([j for j in J if (j["start"], j["end"]) in C_INTRONS[5:]]).mean(0)
-micro_sk = matrix([j for j in J if (j["start"], j["end"]) == C_ALT[1]]).sum(0)
+GENES = {
+    "ADGRL2": dict(region="chr1:81300000-81995000", c=C_INTRONS, alt=C_ALT, start=SHORT_START,
+                   inc=C_INTRONS[5:], skip=[C_ALT[1]], marker="micro-exon inclusion PSI"),
+    "ADGRL3": dict(region="chr4:61200112-62078335",
+                   c=[(61895835, 61909559), (61909746, 61912718), (61912758, 61934839), (61935024, 61935922),
+                      (61936046, 61946913), (61947123, 61948099), (61948277, 61979562), (61979773, 61983382),
+                      (61983604, 61996290), (61996358, 61998173), (61998266, 62031441), (62031611, 62037730),
+                      (62037857, 62044452), (62044550, 62070108)],
+                   alt=[(61909746, 61934839)], start=61895731,
+                   inc=[(61909746, 61912718), (61912758, 61934839)], skip=[(61909746, 61934839)], marker="39-bp exon skip PSI (201-type)"),
+}
+idx, cov, psi = {}, {}, {}
+for gene, G in GENES.items():
+    J = [j for j in junctions(G["region"]) if j["strand"] == "+"]
+    three = [(j["start"], j["end"]) in G["c"] for j in J]
+    five = [j["end"] < G["start"] and not (j["start"], j["end"]) in G["alt"] for j in J]
+    r = region_index(J, five, three)
+    idx[gene], cov[gene] = r[0], r[1] + r[2]
+    inc = matrix([j for j in J if (j["start"], j["end"]) in G["inc"]]).mean(0)
+    sk = matrix([j for j in J if (j["start"], j["end"]) in G["skip"]]).sum(0)
+    psi[gene] = (inc if gene == "ADGRL2" else sk) / (inc + sk + 1e-9)
+    psi[gene][(inc + sk) < 5] = np.nan
 for g in CONTROLS:
     Jg = junctions(g)
     if not Jg: continue
@@ -119,40 +137,42 @@ for g in CONTROLS:
     if rr is not None: idx[g] = rr[0]
 I = pd.DataFrame(idx, index=M.sample_name.values)
 I.to_csv(f"{work}/short_index_per_sample.tsv", sep="\t")
+pd.DataFrame(cov, index=M.sample_name.values).to_csv(f"{work}/short_index_coverage.tsv", sep="\t")
 
 # ---- contrasts
-contr = {"SRP101294": ("CID1", "CID2", "LCD 8 wk vs baseline"),
-         "SRP053101": ("T0", "T3", "after vs before bariatric surgery"),
+contr = {"SRP053101": ("T0", "T3", "after vs before bariatric surgery"),
          "SRP037778": ("Lean", "Obese", "obese vs lean (omental)"),
          "SRP122528": ("PreWL", "PostWL", "after vs before weight loss"),
          "SRP100603": ("Control", "Obese", "obese vs control iPSC hypothalamic neurons")}
+ctrl_all = [g for g in I.columns if g not in GENES]
 res = []
-ok = (adg_n + adg_c) >= 5  # require ADGRL2 junction coverage
-for st, (a, b, lab) in contr.items():
-    m = M[(M.study_acc == st) & ok]
-    A, B = m[m.group == a].sample_name, m[m.group == b].sample_name
-    Ig = I.loc[m.sample_name]
-    t = {g: stats.ttest_ind(Ig.loc[B, g].dropna(), Ig.loc[A, g].dropna()) for g in I.columns}
-    d = {g: Ig.loc[B, g].mean() - Ig.loc[A, g].mean() for g in I.columns}
-    ctrl = [g for g in I.columns if g != "ADGRL2" and np.isfinite(t[g].statistic)]
-    ctrl_t = np.array([t[g].statistic for g in ctrl])
-    adj = Ig["ADGRL2"] - Ig[ctrl].median(axis=1)
-    ta = stats.ttest_ind(adj.loc[B], adj.loc[A])
-    mi = m.sample_name.map(dict(zip(M.sample_name, micro_in / (micro_in + micro_sk + 1e-9))))
-    tm = stats.ttest_ind(mi[m.group == b].dropna(), mi[m.group == a].dropna())
-    pp = np.nan
-    if (m.pair != "").all():
-        P = pd.DataFrame({"pair": m.pair.values, "g": m.group.values, "v": adj.values}).groupby(["pair", "g"]).v.mean().unstack()
-        P = P.dropna()
-        if len(P) > 3: pp = stats.ttest_rel(P[b], P[a]).pvalue
-    res.append(dict(study=st, adj_p_paired=pp, contrast=lab, n_a=len(A), n_b=len(B), adgrl2_index_a=Ig.loc[A, "ADGRL2"].mean(),
-                    adgrl2_delta=d["ADGRL2"], adgrl2_t=t["ADGRL2"].statistic, adgrl2_p=t["ADGRL2"].pvalue,
-                    ctrl_median_delta=np.median([d[g] for g in ctrl]), ctrl_median_t=np.median(ctrl_t),
-                    adgrl2_t_pct_vs_ctrl=(ctrl_t < t["ADGRL2"].statistic).mean(), n_ctrl=len(ctrl),
-                    adj_delta=adj.loc[B].mean() - adj.loc[A].mean(), adj_p=ta.pvalue,
-                    micro_psi_a=mi[m.group == a].mean(), micro_psi_b=mi[m.group == b].mean(), micro_p=tm.pvalue,
-                    adgrl2_cterm_reads_median=np.median(adg_c[np.isin(M.sample_name, m.sample_name)])))
+for gene in GENES:
+    ok = cov[gene] >= 5  # junction coverage on the gene
+    for st, (a, b, lab) in contr.items():
+        m = M[(M.study_acc == st) & ok]
+        A, B = m[m.group == a].sample_name, m[m.group == b].sample_name
+        if len(A) < 2 or len(B) < 2:
+            res.append(dict(gene=gene, study=st, contrast=lab, n_a=len(A), n_b=len(B))); continue
+        Ig = I.loc[m.sample_name]
+        t = {g: stats.ttest_ind(Ig.loc[B, g].dropna(), Ig.loc[A, g].dropna()) for g in [gene] + ctrl_all}
+        ctrl = [g for g in ctrl_all if np.isfinite(t[g].statistic)]
+        ctrl_t = np.array([t[g].statistic for g in ctrl])
+        adj = Ig[gene] - Ig[ctrl].median(axis=1)
+        ta = stats.ttest_ind(adj.loc[B], adj.loc[A])
+        mi = pd.Series(psi[gene], index=M.sample_name.values).loc[m.sample_name]
+        tm = stats.ttest_ind(mi.loc[B].dropna(), mi.loc[A].dropna()) if mi.notna().sum() > 4 else None
+        pp = np.nan
+        if (m.pair != "").all():
+            P = pd.DataFrame({"pair": m.pair.values, "g": m.group.values, "v": adj.values}).groupby(["pair", "g"]).v.mean().unstack().dropna()
+            if len(P) > 3: pp = stats.ttest_rel(P[b], P[a]).pvalue
+        res.append(dict(gene=gene, study=st, contrast=lab, n_a=len(A), n_b=len(B), index_a=Ig.loc[A, gene].mean(),
+                        delta=Ig.loc[B, gene].mean() - Ig.loc[A, gene].mean(), t=t[gene].statistic, p=t[gene].pvalue,
+                        ctrl_median_t=np.median(ctrl_t), t_pct_vs_ctrl=(ctrl_t < t[gene].statistic).mean(), n_ctrl=len(ctrl),
+                        adj_delta=adj.loc[B].mean() - adj.loc[A].mean(), adj_p=ta.pvalue, adj_p_paired=pp,
+                        marker=GENES[gene]["marker"], marker_a=mi.loc[A].mean(), marker_b=mi.loc[B].mean(),
+                        marker_p=tm.pvalue if tm is not None else np.nan,
+                        junction_reads_median=np.median(cov[gene][np.isin(M.sample_name, m.sample_name)])))
 R = pd.DataFrame(res)
 R.to_csv(out, sep="\t", index=False)
 pd.set_option("display.width", 250)
-print(R.to_string(index=False, float_format=lambda x: f"{x:.3g}"))
+print(R.drop(columns=["marker"]).to_string(index=False, float_format=lambda x: f"{x:.3g}"))

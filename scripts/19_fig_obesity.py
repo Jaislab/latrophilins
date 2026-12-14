@@ -122,6 +122,7 @@ a.grid(axis="y", color=GRID, lw=0.6)
 
 # ---- D
 I = pd.read_csv(f"{SW}/short_index_per_sample.tsv", sep="\t", index_col=0)
+COV = pd.read_csv(f"{SW}/short_index_coverage.tsv", sep="\t", index_col=0)
 M = pd.read_csv(f"{SW}/samples_meta.tsv", sep="\t", dtype=str).fillna("").drop_duplicates("sample_name").set_index("sample_name")
 att = M.sample_attributes.apply(lambda s: dict(kv.split(";;", 1) for kv in s.split("|") if ";;" in kv))
 C = [("SRP053101", "time", "T0", "T3", "Bariatric surgery, after vs before (22 pairs)"),
@@ -135,18 +136,25 @@ for i, (st, k, g0, g1, lab) in enumerate(C):
     if st == "SRP100603": grp = grp[[att[s].get("cell type") == "Hypothalamus neuron" for s in grp.index]]
     A_, B_ = grp[grp == g0].index, grp[grp == g1].index
     ts = {g: stats.ttest_ind(I.loc[B_, g].dropna(), I.loc[A_, g].dropna()).statistic for g in I.columns}
-    ct = np.array([v for g, v in ts.items() if g != "ADGRL2" and np.isfinite(v)])
+    ct = np.array([v for g, v in ts.items() if g not in ("ADGRL2", "ADGRL3") and np.isfinite(v)])
     jit = (np.random.default_rng(i).random(len(ct)) - 0.5) * 0.3
     a.scatter(ct, i + jit, s=12, color="#b3b3b3", zorder=2, label="40 long control genes (3′-bias background)" if i == 0 else None)
-    a.scatter(ts["ADGRL2"], i, s=70, color=COL["ADGRL2"], edgecolor="white", linewidth=1.2, zorder=3,
-              label="ADGRL2 short-isoform index" if i == 0 else None)
-    a.text(ts["ADGRL2"], i - 0.28, f"{100*(ct < ts['ADGRL2']).mean():.0f}th pct", ha="center", fontsize=7.5, color=INK)
+    for gene, dy in (("ADGRL2", 0), ("ADGRL3", 0.3)):
+        okA, okB = (COV.loc[A_, gene] >= 5).sum(), (COV.loc[B_, gene] >= 5).sum()
+        if okA < 3 or okB < 3:
+            if gene == "ADGRL3": a.text(-1.9, i + dy, "ADGRL3: too few reads", fontsize=7, color=INK2, va="center")
+            continue
+        g_ok = COV.index[COV[gene] >= 5]
+        tv = stats.ttest_ind(I.loc[B_.intersection(g_ok), gene], I.loc[A_.intersection(g_ok), gene]).statistic
+        a.scatter(tv, i + dy, s=70, color=COL[gene], edgecolor="white", linewidth=1.2, zorder=3,
+                  label=f"{gene} short-isoform index" if gene == "ADGRL2" and i == 0 or gene == "ADGRL3" and st == "SRP100603" else None)
+        a.text(tv + 0.1, i + (dy + 0.17 if gene == "ADGRL3" else -0.2), f"{100*(ct < tv).mean():.0f}th pct", ha="left", fontsize=7.5, color=INK)
 a.axvline(0, color=INK2, lw=0.8)
-a.set_yticks(range(len(C))); a.set_yticklabels([c[4] for c in C], fontsize=8); a.set_ylim(len(C) - 0.5, -0.9)
+a.set_yticks(range(len(C))); a.set_yticklabels([c[4] for c in C], fontsize=8); a.set_ylim(len(C) - 0.35, -0.9)
 a.set_xlabel("t, change in C-terminal / N-terminal junction ratio")
-a.set_title("D  ADGRL2 short-isoform signal stays within background", loc="left", fontsize=10, color=INK)
-a.legend(frameon=False, fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, handletextpad=0.2)
-a.text(0.99, 0.99, "Mouse HFD hypothalamus, Adgrl2-209 fraction:\n−1.1 points, p = 0.09 (n = 31)", transform=a.transAxes, ha="right", va="top",
+a.set_title("D  ADGRL2/3 short-isoform signal stays within background", loc="left", fontsize=10, color=INK)
+a.legend(frameon=False, fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, handletextpad=0.2, columnspacing=0.8)
+a.text(0.99, 0.99, "Mouse HFD hypothalamus (n = 31): Adgrl2-209 −1.1 points, p = 0.09;\nAdgrl3-219 +0.8 points, p = 0.54", transform=a.transAxes, ha="right", va="top",
        fontsize=7.5, color=INK2)
 a.grid(axis="x", color=GRID, lw=0.6, zorder=0)
 

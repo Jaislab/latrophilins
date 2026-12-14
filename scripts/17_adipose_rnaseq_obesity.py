@@ -47,7 +47,7 @@ m = m.set_index("title").loc[tpm.columns.astype(str)]
 bmi = m["bmi"].astype(float); age = m["age"].astype(float); tin = m["transcript integrity number"].astype(float)
 batch = pd.get_dummies(m["sequencing batch"], drop_first=True).astype(float)
 X = np.column_stack([np.ones(len(m)), (bmi - bmi.mean()) / bmi.std(), age, tin, batch.values])
-keep = tpm.mean(axis=1) >= 1
+keep = (tpm.mean(axis=1) >= 1) | tpm.index.isin(list(GENES))  # always test ADGRL1-4 (ADGRL3 is low in adipose)
 Y = np.log2(tpm.loc[keep].T.values + 1)
 b, t, p = ols_t(Y, X, 1)
 g = pd.DataFrame({"beta_per_sd_bmi": b, "t": t, "p": p}, index=tpm.index[keep])
