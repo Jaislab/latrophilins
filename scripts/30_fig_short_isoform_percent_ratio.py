@@ -2,7 +2,8 @@
   a,b  GTEx v8 brain: % ADGRL2-212 / ADGRL3-201 of gene expression by age group (20-49, 50-59, 60-79 y), 13 regions
   c    GTEx v8 brain: shift in log2(full-length / short), 60-79 vs 20-49 y, per region and pooled (OLS, 95% CI)
   d,e  Mouse hypothalamus (GSE358479): % Adgrl2-209 / Adgrl3-219 by diet x feeding state
-  f    Mouse hypothalamus: shift in log2(full-length / short), fasted vs refed, per diet and pooled (OLS, 95% CI)
+  f    Mouse hypothalamus: per-mouse log2(full-length / short) by group, centred on the refed mean of the same diet
+       (fasted vs refed OLS estimates per diet and pooled are written to the shift table)
 % short = transcript / sum of all transcripts of the gene (GTEx TPM; GSE358479 counts), as in scripts 09 and 21.
 Full-length = protein_coding models without any *_NF tag whose 5' end lies in the 5' half of the gene (complete receptor).
 Ratio = log2((full-length + 0.5) / (short + 0.5)).
@@ -174,6 +175,28 @@ def key(ax, names, loc, anchor):
     ax.legend(loc=loc, bbox_to_anchor=anchor, frameon=False, prop=dict(style="italic", size=7), handletextpad=0.1, borderaxespad=0.2, labelspacing=0.3)
 
 
+def mouse_ratio_panel(ax):
+    """Per-mouse log2(full-length / short), centred on the mean of refed mice of the same diet; both genes per group."""
+    rng = np.random.default_rng(2); clip = 3.4
+    ax.axvline(0, color="black", lw=0.5, zorder=0)
+    for g, col, off in (("Adgrl2", MAG, -0.19), ("Adgrl3", BLU, 0.19)):
+        d0 = MG[g]
+        for i, (dt, st) in enumerate(GRP):
+            ref = d0[(d0.diet == dt) & (d0.state == "refed")].ratio
+            if g == "Adgrl2": ref = ref.drop(index=["375"], errors="ignore")
+            v = d0[(d0.diet == dt) & (d0.state == st)].ratio - ref.mean()
+            bad = v.index.isin(["375"]) & (g == "Adgrl2")
+            box(ax, [v[~bad]], [i + off], TINT[col][0] if st == "refed" else TINT[col][2], 0.32)
+            y = i + off + rng.uniform(-0.08, 0.08, len(v))
+            ax.scatter(np.minimum(v[~bad], clip), y[~bad], s=6, color="white" if st == "fasted" else col, edgecolor="#333333", lw=0.3, zorder=3)
+            for x_, y_ in zip(v[bad], y[bad]):
+                ax.annotate(f"{x_:.1f}", xy=(clip, i + off), xytext=(clip - 1.25, i + off), fontsize=6, va="center", color="#555555",
+                            arrowprops=dict(arrowstyle="->", lw=0.5, color="#555555"))
+    ax.set_xlim(-2.3, clip); ax.set_yticks(range(len(GRP)), []); ax.set_ylim(len(GRP) - 0.5, -0.6)
+    ax.set_xlabel("log$_2$(full-length / short)\nrelative to refed mean")
+    fold_axis(ax).set_xticks([0.25, 0.5, 1, 2, 4, 8], ["0.25", "0.5", "1", "2", "4", "8"])
+
+
 def fold_axis(ax):
     top = ax.secondary_xaxis("top", functions=(lambda x: 2 ** x, np.log2))
     top.set_xlabel("Fold change in full-length : short", fontsize=7, labelpad=3); top.tick_params(labelsize=7)
@@ -208,13 +231,9 @@ ax["a"].get_yticklabels()[-1].set_fontweight("bold")
 ax["d"] = fig.add_subplot(gs[1, 0]); mouse_panel(ax["d"], "Adgrl2", MAG, True)
 ax["e"] = fig.add_subplot(gs[1, 1]); mouse_panel(ax["e"], "Adgrl3", BLU, False)
 ax["f"] = fig.add_subplot(gs[1, 2])
-YP = [0.5, 1.5, 2.75]
-shift_panel(ax["f"], ["LFD", "HFD", "All"], [("Adgrl2", MAG, "D", -0.13), ("Adgrl3", BLU, "o", 0.13)], "fasted vs refed", "GSE358479",
-            "Δ log$_2$(full-length / short)\nfasted vs refed", ["LFD", "HFD", "All"], YP)
-ax["f"].set_ylim(3.4, -0.1); ax["f"].axhline(2.15, color="#bbbbbb", lw=0.5); fold_axis(ax["f"]).set_xticks([0.25, 0.5, 1, 2, 3], ["0.25", "0.5", "1", "2", "3"])
-ax["f"].get_yticklabels()[-1].set_fontweight("bold")
+mouse_ratio_panel(ax["f"])
 for k in "ad": ax[k].text(-0.78, 1.0, k, transform=ax[k].transAxes, fontsize=11, fontweight="bold", va="bottom")
-for k in "bcef": ax[k].text(-0.06 if k in "be" else -0.2 if k == "f" else -0.04, 1.0, k, transform=ax[k].transAxes, fontsize=11, fontweight="bold", va="bottom", ha="right")
+for k in "bcef": ax[k].text(-0.06 if k in "be" else -0.04, 1.0, k, transform=ax[k].transAxes, fontsize=11, fontweight="bold", va="bottom", ha="right")
 from matplotlib.legend_handler import HandlerTuple
 h = [(Patch(facecolor=TINT[MAG][j], edgecolor="#555555", lw=0.5), Patch(facecolor=TINT[BLU][j], edgecolor="#555555", lw=0.5)) for j in range(3)]
 fig.legend(h, [f"{a} y" for a in AGES], handler_map={tuple: HandlerTuple(ndivide=None, pad=0.1)}, ncol=3, loc="lower left",

@@ -57,8 +57,8 @@ Script: `30_fig_short_isoform_percent_ratio.py`.
 
 **(d–f) Mouse hypothalamus (GSE358479; low-fat (LFD) or high-fat diet (HFD), 6-h fast or 3-h refeeding; n = 7–8 per group, both sexes).**
 **(d, e)** *Adgrl2-209* (d) and *Adgrl3-219* (e) as a percentage of gene counts. Light boxes with filled points are refed mice; dark boxes with open points are fasted mice.
-**(f)** Change in log2(full-length / short) between fasted and refed mice, within each diet and pooled. OLS adjusted for sex; the pooled estimate also adjusts for diet. Points show estimates with 95% CIs.
-- **Excluded sample:** one LFD-fasted mouse with zero *Adgrl2-209* counts at normal depth (likely a quantification dropout) is left out of the *Adgrl2* ratio models.
+**(f)** log2(full-length / short) for each mouse, centred on the mean of refed mice on the same diet. Magenta, *Adgrl2*; blue, *Adgrl3*. Light boxes with filled points are refed mice; dark boxes with open points are fasted mice. The top axis shows the same values as a fold change. Fasted vs refed estimates come from OLS adjusted for sex (pooled: also diet) and are in `short_isoform_ratio_shift.tsv`.
+- **Excluded sample:** one LFD-fasted mouse with zero *Adgrl2-209* counts at normal depth (likely a quantification dropout; value 9.3) is shown off-scale (arrow) and is left out of the *Adgrl2* statistics.
 - **Result:** fasting shifts *Adgrl2* towards full-length transcripts (pooled Δlog2 +0.46, 95% CI −0.03 to 0.95, *P* = 0.065; LFD +0.31, HFD +0.62). *Adgrl3* shows no consistent shift.
 
 Boxes, interquartile range; centre line, median; whiskers, 2.5th–97.5th percentiles. All *P* values are nominal.
