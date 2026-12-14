@@ -37,32 +37,37 @@ Scripts: `09_fragment_null_test.py` and `21_hfd_fragment_null.py` (statistics); 
 
 ---
 
-## Figure X — supplement. Short-isoform percentages and full-length : short ratios
+## Figure X — supplement. Short-isoform percentages and shifts in the full-length : short ratio
 
-Files: `results/figures/fig_short_isoform_percent_ratio.{pdf,png}`; per-group medians in `results/tables/short_isoform_percent_ratio_summary.tsv`.
+Files: `results/figures/fig_short_isoform_percent_ratio.{pdf,png}`. Per-group medians are in `results/tables/short_isoform_percent_ratio_summary.tsv`; ratio-shift estimates are in `results/tables/short_isoform_ratio_shift.tsv`.
 Script: `30_fig_short_isoform_percent_ratio.py`.
 
-**Figure X—figure supplement 1. Short latrophilin isoforms make up a large, age-increasing share of *ADGRL2* and *ADGRL3* transcripts in human brain, and fasting lowers the *Adgrl2* short isoform in mouse hypothalamus.**
+**Figure X—figure supplement 1. Ageing shifts the latrophilin transcript balance towards the short isoforms in human brain, and fasting shifts *Adgrl2* back towards full-length transcripts in mouse hypothalamus.**
 
-**(a–d) GTEx v8 brain, 13 regions (2,642 samples).** Boxes show donors grouped by age: 20–49 y (light; n = 396), 50–59 y (medium; n = 775) and 60–79 y (dark; n = 1,471).
-**(a, b)** Short isoform as a percentage of all transcripts of the gene: *ADGRL2-212* (a, magenta) and *ADGRL3-201* (b, blue).
-**(c, d)** log2 ratio of full-length to short transcripts, for *ADGRL2* (c) and *ADGRL3* (d).
-- **Full-length:** sum of complete protein-coding models (no *_NF* tags), all starting in the 5′ half of the gene (12 *ADGRL2*, 14 *ADGRL3* models).
+**(a–c) GTEx v8 brain, 13 regions (2,642 samples).**
+**(a, b)** *ADGRL2-212* (a) and *ADGRL3-201* (b) as a percentage of all transcripts of the gene. Boxes are donor age groups: 20–49 y (light; n = 396), 50–59 y (medium; n = 775) and 60–79 y (dark; n = 1,471). "All regions" pools all samples.
+**(c)** Change in log2(full-length / short) in donors aged 60–79 y vs 20–49 y. Points are OLS estimates with 95% CIs; magenta diamonds, *ADGRL2*; blue circles, *ADGRL3*. The top axis shows the same change as a fold change.
+- **Model:** fitted per region, adjusted for RIN, ischaemic time, sex and Hardy death classification; the pooled estimate also adjusts for region.
+- **Full-length:** sum of complete protein-coding models (no *_NF* tags) starting in the 5′ half of the gene (12 *ADGRL2*, 14 *ADGRL3*).
 - **Ratio:** log2((full-length + 0.5) / (short + 0.5)).
-- **Result:** the median short-isoform share rises from 59% (20–49 y) to 68% (60–79 y) for *ADGRL2* and from 69% to 75% for *ADGRL3* (medians across regions). Each age step lowers the full-length : short ratio.
+- **Result:** in older donors the full-length : short ratio is 14% lower for *ADGRL2* (Δlog2 −0.22, 95% CI −0.29 to −0.15) and 7% lower for *ADGRL3* (−0.11, −0.16 to −0.05).
+  - The *ADGRL2* shift is clearest in hypothalamus (−0.52, i.e. −30%) and frontal cortex BA9 (−0.42).
+  - It is also nominally significant in cortex, putamen, nucleus accumbens and substantia nigra.
+  - *ADGRL3* shifts in hypothalamus (−0.33), substantia nigra (−0.31) and BA9 (−0.22).
 
-**(e–h) Mouse hypothalamus (GSE358479; low-fat (LFD) or high-fat diet (HFD), 6-h fast or 3-h refeeding; n = 7–8 per group, both sexes).** Light boxes and filled points are refed mice; dark boxes and open points are fasted mice.
-**(e, f)** *Adgrl2-209* (e) and *Adgrl3-219* (f) as a percentage of gene counts.
-**(g, h)** log2(full-length / short) counts.
-- **Full-length:** complete protein-coding models starting in the 5′ half of the gene (Ensembl 114).
-- **Panel g:** one LFD-fasted mouse with near-zero *Adgrl2-209* counts (ratio 13.4) is plotted at the axis edge (arrow).
-- **Result:** *Adgrl2-209* is 5.4% (LFD) and 4.2% (HFD) of *Adgrl2* in refed mice and drops to 3.4% and 2.6% after fasting; *Adgrl3-219* stays at 7–8%.
+**(d–f) Mouse hypothalamus (GSE358479; low-fat (LFD) or high-fat diet (HFD), 6-h fast or 3-h refeeding; n = 7–8 per group, both sexes).**
+**(d, e)** *Adgrl2-209* (d) and *Adgrl3-219* (e) as a percentage of gene counts. Light boxes with filled points are refed mice; dark boxes with open points are fasted mice.
+**(f)** Change in log2(full-length / short) between fasted and refed mice, within each diet and pooled. OLS adjusted for sex; the pooled estimate also adjusts for diet. Points show estimates with 95% CIs.
+- **Excluded sample:** one LFD-fasted mouse with zero *Adgrl2-209* counts at normal depth (likely a quantification dropout) is left out of the *Adgrl2* ratio models.
+- **Result:** fasting shifts *Adgrl2* towards full-length transcripts (pooled Δlog2 +0.46, 95% CI −0.03 to 0.95, *P* = 0.065; LFD +0.31, HFD +0.62). *Adgrl3* shows no consistent shift.
 
-Boxes, interquartile range; centre line, median; whiskers, 2.5th–97.5th percentiles. Statistics for these comparisons are in Figure X.
+Boxes, interquartile range; centre line, median; whiskers, 2.5th–97.5th percentiles. All *P* values are nominal.
 
 ### Notes for the authors (not part of the legend)
 - **Human and mouse percentages are on different scales.** The GTEx short-isoform shares (50–75%) are far higher than in mouse (3–8%). RSEM assigns reads from the shared 3′ exons to the short model in GTEx. Use the human values as a relative index: the change with age is interpretable, the absolute level is not.
+- **Direction summary.** Ageing lowers the full-length : short ratio, and fasting raises it (for *Adgrl2*). This is the same opposite pattern seen for the isoform fraction in Figure X.
 - **Ratio vs percentage.** The ratio leaves out minor models (retained-intron, processed transcripts and other fragments), so it is not simply the inverse of the percentage. Both move in the same direction.
+- **Mouse *Adgrl3*.** The ratio is noisy because *Adgrl3-219* counts vary 20-fold between mice (58–1,232), which gives wide CIs.
 - **Colours** are now magenta (*ADGRL2*) and blue (*ADGRL3*) here and in Figure X.
 
 ---
