@@ -1,0 +1,17 @@
+feat	trait	h4	n
+ADGRL1 expression / splicing	Glucose	0.7040227154805537	1
+ADGRL1 expression / splicing	Height	0.9693233163951718	5
+ADGRL2 5′ exon 2 splicing	Height	0.7252226240354698	1
+ADGRL2 5′ exon 2 splicing	PSA	0.9669266029828046	20
+ADGRL2 5′ exon 2 splicing	White cell count	0.9862441208552652	1
+ADGRL2 C-tail internal exon	HDL cholesterol	0.958179662754328	6
+ADGRL2 C-tail internal exon	Retinal thickness	0.8287117918952814	1
+ADGRL2 expression	Executive function	0.9925362652861096	1
+ADGRL2 expression	HDL phospholipids	0.9722751902891764	1
+ADGRL2 expression	Liver enzymes (GGT, ALT)	0.999000999000999	1
+ADGRL2 expression	PSA	0.9669266029828044	4
+ADGRL2 expression	Plasma FLRT2	0.999000999000999	1
+ADGRL2 expression	Plasma latrophilin-3	0.999000999000999	1
+ADGRL3 expression / splicing	Glaucoma	0.9933696074251964	1
+ADGRL3 expression / splicing	Plasma FLRT2	0.9968967771494452	21
+ADGRL3 expression / splicing	Triglycerides	0.6738429511402227	1

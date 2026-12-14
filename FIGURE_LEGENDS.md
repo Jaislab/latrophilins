@@ -59,3 +59,18 @@ All *P* values are nominal.
 - Mouse ageing: hypothalamic *Flrt2* also tends to fall with age in the brain-region atlas (GSE212336; −0.06 log2 per 10 months, *P* = 0.08; thalamus −0.10, FDR 0.02; 10/15 regions negative). Isoform-level mouse ageing (GSE69952, 5 vs 15 months) is still being quantified.
 - With HFD mice excluded, panels (d, e) are trends (n = 16). Independent fasting replication (GSE289833, 18-h fast) is pending (script 25).
 - FLRT2 binds the N-terminal lectin/olfactomedin region, which the *ADGRL2-212*/*Adgrl2-209* product (7TM + C-tail) lacks.
+
+---
+
+## Figure Z. Genetic regulation of *ADGRL* isoforms and colocalisation with lipid and ligand traits
+
+File: `results/figures/fig8_adgrl_qtl_coloc.{png,pdf}` (scripts 23, 28, 29; Open Targets Platform fine-mapping and colocalisation).
+
+**(a)** *ADGRL2* 3′ locus (chr1, hg38). Top, transcript models (GENCODE v26): full-length *ADGRL2*, *ADGRL2-212*, and a transcript whose first exon (red, 81,988,392–81,988,426) lies in the C-tail region. Middle, fine-mapped credible set of the splicing QTL for this internal exon (GTEx v10 skin, LeafCutter intron 81,988,426–81,990,391; lead rs17472107, PIP = 0.53). Bottom (inverted), credible set of the HDL-cholesterol GWAS signal at the locus (GCST90662894; lead rs3831111). PIP, posterior inclusion probability. Circled, variants in both credible sets.
+**(b)** GWAS colocalisation of all *ADGRL1–3* molecular-QTL credible sets (eQTL, sQTL, transcript- and exon-level QTL from GTEx v10, eQTL Catalogue, BrainSeq, CommonMind, ROSMAP, HipSci, BLUEPRINT, TwinsUK). Dot size, maximum COLOC H4 per QTL feature and trait (H4 ≥ 0.5 shown). Blue, lipid/metabolic traits; red, plasma levels of latrophilin pathway proteins (FLRT2, latrophilin-3); grey, other traits.
+- **Result:** the *ADGRL2* C-tail internal-exon sQTL colocalises with HDL cholesterol (H4 = 0.96; six QTL credible sets in skin, thyroid, lung and iPSC). *ADGRL2* expression in liver colocalises with HDL phospholipids, liver enzymes (GGT, ALT) and plasma FLRT2 and latrophilin-3 (H4 > 0.97). *ADGRL3* expression colocalises with plasma FLRT2 (H4 = 1.0, 19 QTL credible sets) and, more weakly, triglycerides (H4 = 0.67). No *ADGRL1–3* QTL colocalises with BMI or obesity.
+
+### Notes for the authors (not part of the legend)
+- The HDL signal is poorly resolved: its credible set spans ~130 kb with no variant above PIP 0.05, so the variant-level overlap (eCAVIAR CLPP 0.01) is weak even though COLOC H4 is high. Treat it as a shared locus, not a shared causal variant; effect directions are not consistent across HDL studies.
+- The plasma FLRT2 and latrophilin-3 signals are protein-level GWAS (pQTL) traits; an *ADGRL3* eQTL colocalising with circulating FLRT2 (a different chromosome) points to receptor–ligand coupling in blood, e.g. complex formation or shedding.
+- These are germline QTLs; they show that the C-tail transcript class is genetically regulated and linked to lipid traits, not that fasting or ageing act through it.
