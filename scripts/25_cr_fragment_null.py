@@ -9,6 +9,8 @@ applied within each dataset/tissue.
   GSE69952   hippocampus CA1, CR vs ad lib at 5 and 15 months (n=5-6 per group)
   GSE227689  aged (19-mo) female: ad lib vs late-onset DR (aDR), hypothalamus / posterior hippocampus / motor cortex
   GSE289833  8-wk male: 18-h fasted vs fed, hypothalamus and hippocampus (n=3 per group)
+  GSE236077  male C57BL/6 on chow: 16-h (pair-housed) or 24-h (single-housed) fast vs chow, 5 brain regions each
+             (Todorov et al. 2024 Sci Data; authors' QC 'ok' samples only; HFD arm not used; first 8M read pairs)
 Usage: python scripts/25_cr_fragment_null.py <Ensembl mouse GTF> <cr data dir> <out tsv>
 """
 import sys, os, gzip, re
@@ -79,6 +81,14 @@ for tis in ["Hypothalamus", "Hippocampus (posterior)", "Motor cortex"]:
     CON.append(("GSE227689 19-mo female", f"aDR vs ad lib, {tis.lower()}", lambda s, t=tis: (s.gse == "GSE227689") & (s.tissue == t) & s.treatment.isin(["aDR", "AL"]), "treatment", "aDR", []))
 for tis in ["hypothalamus", "hippocampus"]:
     CON.append(("GSE289833 8-wk male", f"Fasted 18 h vs fed, {tis}", lambda s, t=tis: (s.gse == "GSE289833") & (s.tissue == t), "treatment", "fasted, 18h", []))
+
+REG36 = ["hypothalamus", "hippocampus", "prefrontal cortex", "superior colliculus", "inferior colliculus", "zona incerta"]
+for dur in ("16 h", "24 h"):
+    for tis in REG36:
+        CON.append(("GSE236077 chow", f"Fasted {dur} vs chow, {tis}", lambda s, t=tis, du=dur: (s.gse == "GSE236077") & (s.tissue == t) & (s["experiment group"] == du), "treatment", "fasted", []))
+    CON.append(("GSE236077 chow", f"Fasted {dur} vs chow, all regions (adj. region)", lambda s, du=dur: (s.gse == "GSE236077") & (s["experiment group"] == du), "treatment", "fasted", ["tissue"]))
+for tis in ["hypothalamus", "hippocampus"]:
+    CON.append(("GSE236077 chow", f"Fasted 16+24 h vs chow, {tis} (adj. study)", lambda s, t=tis: (s.gse == "GSE236077") & (s.tissue == t), "treatment", "fasted", ["experiment group"]))
 
 rows, allt, grows = [], [], []
 SYM = {}
