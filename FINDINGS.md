@@ -52,7 +52,7 @@ _First pass, Dec 2026. Scripts: `scripts/`; tables: `results/tables/`; figures: 
 
 ## Suggested next steps (ranked)
 
-0. **Short-isoform validation (brain ageing):** pin down the TSS and exon chain of the 7TM-region ADGRL2/ADGRL3 transcripts with 5′-complete long reads (Iso-Seq or ONT direct RNA) from young vs old cortex/hypothalamus. Test the p8/p9@ADGRL2 internal promoter with brain CAGE across age. Then look at protein with N- vs C-terminal antibodies.
+0. **Short-isoform validation (brain ageing; dataset survey and ENCODE mouse first look in `LONGREAD_DATASETS.md`):** pin down the TSS and exon chain of the 7TM-region ADGRL2/ADGRL3 transcripts with 5′-complete long reads (Iso-Seq or ONT direct RNA) from young vs old cortex/hypothalamus. Test the p8/p9@ADGRL2 internal promoter with brain CAGE across age. Then look at protein with N- vs C-terminal antibodies.
 1. **ADGRL2 in adipose:** replicate in a second large cohort with BMI and RNA-seq (e.g. GTEx with dbGaP BMI, or AdipoGen/TwinsUK). Test eQTL–BMI GWAS colocalisation at ADGRL2. Check which adipose cell type expresses it with single-nucleus atlases (adipocyte vs ASPC vs endothelial).
 2. **RNA-seq adipose splicing vs BMI:** decide whether the ADGRL2 drop is uniform or isoform-specific (C-tail 43-aa exon, ICL3 16-aa cassette).
 3. **Brain ageing at cell-type level:** check whether the ADGRL1/3 decline is neuron loss or composition (normalise to neuronal markers, or use aged-brain snRNA-seq).
