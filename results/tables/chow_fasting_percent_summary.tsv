@@ -3,10 +3,21 @@ Adgrl2	GSE236077	16 h	hippocampus	fed	5	1.014	1.706	5.906	393
 Adgrl2	GSE236077	16 h	hippocampus	fasted	5	0.7051	1.419	6.623	284
 Adgrl2	GSE236077	16 h	hypothalamus	fed	6	1.356	2.184	5.731	441.9
 Adgrl2	GSE236077	16 h	hypothalamus	fasted	5	1.283	2.528	5.718	425
-Adgrl2	GSE236077	24 h	hippocampus	fed	4	4.255	6.365	5.575	178.5
-Adgrl2	GSE236077	24 h	hippocampus	fasted	6	1.669	1.199	5.359	203.7
+Adgrl2	GSE236077	16 h	inferior colliculus	fed	4	7.526	5.88	3.334	184.5
+Adgrl2	GSE236077	16 h	inferior colliculus	fasted	6	3.766	5.359	4.35	205.5
+Adgrl2	GSE236077	16 h	prefrontal cortex	fed	5	3.445	2.844	4.482	589
+Adgrl2	GSE236077	16 h	prefrontal cortex	fasted	5	2.746	3.719	4.784	602.9
+Adgrl2	GSE236077	16 h	superior colliculus	fed	5	2.622	3.526	4.663	439
+Adgrl2	GSE236077	16 h	superior colliculus	fasted	4	1.964	2.823	5.132	343.2
+Adgrl2	GSE236077	24 h	hippocampus	fed	5	3.437	5.779	4.252	156
+Adgrl2	GSE236077	24 h	hippocampus	fasted	7	1.856	2.387	5.234	211.2
 Adgrl2	GSE236077	24 h	hypothalamus	fed	6	1.591	1.787	5.739	509.3
 Adgrl2	GSE236077	24 h	hypothalamus	fasted	7	1.303	1.122	5.709	458.6
+Adgrl2	GSE236077	24 h	inferior colliculus	fed	7	3.433	4.591	4.409	343.5
+Adgrl2	GSE236077	24 h	inferior colliculus	fasted	8	5.042	5.939	3.905	313.5
+Adgrl2	GSE236077	24 h	superior colliculus	fed	8	0.7348	1.109	6.959	265
+Adgrl2	GSE236077	24 h	superior colliculus	fasted	5	5.48	5.085	3.73	242
+Adgrl2	GSE236077	24 h	zona incerta	fed	4	3.012	3.526	4.656	455.6
 Adgrl2	GSE289833	18 h	hippocampus	fed	3	2.638	4.641	4.168	367.1
 Adgrl2	GSE289833	18 h	hippocampus	fasted	3	2.989	3.269	4.184	331.2
 Adgrl2	GSE289833	18 h	hypothalamus	fed	3	3.615	4.873	4.659	599.3
@@ -15,10 +26,21 @@ Adgrl3	GSE236077	16 h	hippocampus	fed	5	0	1.707	9.595	833.3
 Adgrl3	GSE236077	16 h	hippocampus	fasted	5	8.808	7.674	2.187	770.4
 Adgrl3	GSE236077	16 h	hypothalamus	fed	6	2.595	5.987	6.792	1029
 Adgrl3	GSE236077	16 h	hypothalamus	fasted	5	8.066	10.22	2.738	1054
-Adgrl3	GSE236077	24 h	hippocampus	fed	4	8.767	9.086	5.165	791.3
-Adgrl3	GSE236077	24 h	hippocampus	fasted	6	0	1.108	9.517	876.6
+Adgrl3	GSE236077	16 h	inferior colliculus	fed	4	3.644	4.856	6.475	1033
+Adgrl3	GSE236077	16 h	inferior colliculus	fasted	6	7.664	6.608	2.609	1029
+Adgrl3	GSE236077	16 h	prefrontal cortex	fed	5	0	4.028	10.25	977.8
+Adgrl3	GSE236077	16 h	prefrontal cortex	fasted	5	0	5.036	10.15	972.5
+Adgrl3	GSE236077	16 h	superior colliculus	fed	5	7.985	5.959	2.706	962.3
+Adgrl3	GSE236077	16 h	superior colliculus	fasted	4	0	1.415	9.896	874.2
+Adgrl3	GSE236077	24 h	hippocampus	fed	5	17.53	12.18	1.089	788.7
+Adgrl3	GSE236077	24 h	hippocampus	fasted	7	0	1.642	9.382	876.1
 Adgrl3	GSE236077	24 h	hypothalamus	fed	6	7.114	7.05	2.837	1314
 Adgrl3	GSE236077	24 h	hypothalamus	fasted	7	7.308	6.527	2.932	1200
+Adgrl3	GSE236077	24 h	inferior colliculus	fed	7	4.855	6.108	3.634	1092
+Adgrl3	GSE236077	24 h	inferior colliculus	fasted	8	7.22	5.353	2.851	1040
+Adgrl3	GSE236077	24 h	superior colliculus	fed	8	8.687	8.336	2.535	1083
+Adgrl3	GSE236077	24 h	superior colliculus	fasted	5	0	4.089	10.02	1015
+Adgrl3	GSE236077	24 h	zona incerta	fed	4	0	0	9.976	975.7
 Adgrl3	GSE289833	18 h	hippocampus	fed	3	39.51	41.03	0.3928	426.2
 Adgrl3	GSE289833	18 h	hippocampus	fasted	3	38.5	36.21	0.4298	415.7
 Adgrl3	GSE289833	18 h	hypothalamus	fed	3	11.45	13.06	2.563	1129
