@@ -1,0 +1,25 @@
+gene	dataset	dur	tissue	state	n	pct_short_median	pct_short_mean	log2_full_short_median	gene_reads_median
+Adgrl2	GSE236077	16 h	hippocampus	fed	5	1.014	1.706	5.906	393
+Adgrl2	GSE236077	16 h	hippocampus	fasted	5	0.7051	1.419	6.623	284
+Adgrl2	GSE236077	16 h	hypothalamus	fed	6	1.356	2.184	5.731	441.9
+Adgrl2	GSE236077	16 h	hypothalamus	fasted	5	1.283	2.528	5.718	425
+Adgrl2	GSE236077	24 h	hippocampus	fed	4	4.255	6.365	5.575	178.5
+Adgrl2	GSE236077	24 h	hippocampus	fasted	6	1.669	1.199	5.359	203.7
+Adgrl2	GSE236077	24 h	hypothalamus	fed	6	1.591	1.787	5.739	509.3
+Adgrl2	GSE236077	24 h	hypothalamus	fasted	7	1.303	1.122	5.709	458.6
+Adgrl2	GSE289833	18 h	hippocampus	fed	3	2.638	4.641	4.168	367.1
+Adgrl2	GSE289833	18 h	hippocampus	fasted	3	2.989	3.269	4.184	331.2
+Adgrl2	GSE289833	18 h	hypothalamus	fed	3	3.615	4.873	4.659	599.3
+Adgrl2	GSE289833	18 h	hypothalamus	fasted	3	3.959	4.419	4.318	596
+Adgrl3	GSE236077	16 h	hippocampus	fed	5	0	1.707	9.595	833.3
+Adgrl3	GSE236077	16 h	hippocampus	fasted	5	8.808	7.674	2.187	770.4
+Adgrl3	GSE236077	16 h	hypothalamus	fed	6	2.595	5.987	6.792	1029
+Adgrl3	GSE236077	16 h	hypothalamus	fasted	5	8.066	10.22	2.738	1054
+Adgrl3	GSE236077	24 h	hippocampus	fed	4	8.767	9.086	5.165	791.3
+Adgrl3	GSE236077	24 h	hippocampus	fasted	6	0	1.108	9.517	876.6
+Adgrl3	GSE236077	24 h	hypothalamus	fed	6	7.114	7.05	2.837	1314
+Adgrl3	GSE236077	24 h	hypothalamus	fasted	7	7.308	6.527	2.932	1200
+Adgrl3	GSE289833	18 h	hippocampus	fed	3	39.51	41.03	0.3928	426.2
+Adgrl3	GSE289833	18 h	hippocampus	fasted	3	38.5	36.21	0.4298	415.7
+Adgrl3	GSE289833	18 h	hypothalamus	fed	3	11.45	13.06	2.563	1129
+Adgrl3	GSE289833	18 h	hypothalamus	fasted	3	16.37	15.59	2.121	1079

@@ -1,0 +1,25 @@
+gene	dataset	dur	group	est	lo	hi	p	n
+Adgrl2	GSE236077	16 h	hypothalamus	1.029	-1.855	3.913	0.4402	11
+Adgrl2	GSE236077	16 h	hippocampus	0.5665	-2.23	3.363	0.6529	10
+Adgrl2	GSE236077	16 h	All regions	0.8081	-1.252	2.868	0.442	21
+Adgrl2	GSE236077	24 h	hypothalamus	0.4076	-2.404	3.22	0.7557	13
+Adgrl2	GSE236077	24 h	hippocampus	0.6072	-2.85	4.065	0.6961	10
+Adgrl2	GSE236077	24 h	All regions	0.4927	-1.142	2.127	0.5547	23
+Adgrl2	GSE236077	16+24 h	hypothalamus	0.6922	-1.153	2.537	0.4439	24
+Adgrl2	GSE236077	16+24 h	hippocampus	0.5865	-1.383	2.556	0.5382	20
+Adgrl2	GSE236077	16+24 h	All regions	0.6386	-0.6315	1.909	0.3244	44
+Adgrl2	GSE289833	18 h	hypothalamus	-0.1236	-1.517	1.27	0.8176	6
+Adgrl2	GSE289833	18 h	hippocampus	-1.123	-6.47	4.224	0.5911	6
+Adgrl3	GSE236077	16 h	hypothalamus	-2.542	-8.343	3.259	0.3474	11
+Adgrl3	GSE236077	16 h	hippocampus	-3.578	-8.704	1.548	0.1461	10
+Adgrl3	GSE236077	16 h	All regions	-3.038	-5.932	-0.1436	0.03967	21
+Adgrl3	GSE236077	24 h	hypothalamus	0.1157	-3.651	3.882	0.9473	13
+Adgrl3	GSE236077	24 h	hippocampus	3.233	-2.4	8.865	0.2223	10
+Adgrl3	GSE236077	24 h	All regions	1.444	-0.7003	3.589	0.1869	23
+Adgrl3	GSE236077	16+24 h	hypothalamus	-1.101	-4.189	1.987	0.4667	24
+Adgrl3	GSE236077	16+24 h	hippocampus	-0.2422	-4.042	3.557	0.8946	20
+Adgrl3	GSE236077	16+24 h	All regions	-0.7021	-2.674	1.27	0.4852	44
+Adgrl3	GSE289833	18 h	hypothalamus	-0.2229	-1.431	0.9856	0.6356	6
+Adgrl3	GSE289833	18 h	hippocampus	0.03784	-0.4338	0.5095	0.8346	6
+Adgrl2	GSE358479	overnight	hypothalamus (LFD)	0.3058	-0.2113	0.8229	0.2219	15
+Adgrl3	GSE358479	overnight	hypothalamus (LFD)	-0.6019	-1.961	0.757	0.3561	16
