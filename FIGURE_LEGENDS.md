@@ -37,17 +37,17 @@ Scripts: `09_fragment_null_test.py` and `21_hfd_fragment_null.py` (statistics); 
 
 ---
 
-## Figure Y. Feeding state lowers hypothalamic *Flrt2* together with the *Adgrl2* short-isoform fraction
+## Figure Y. Fasting lowers hypothalamic *Flrt2* and the *Adgrl2* short-isoform fraction
 
-File: `results/figures/fig7_flrt2_short_isoform.{png,pdf}` (script 26). Same mice as Figure X b (GSE358479, n = 31).
+File: `results/figures/fig7_flrt2_short_isoform.{png,pdf}` (script 26). Mouse hypothalamus, GSE358479, low-fat-diet (10% kcal fat) mice only, sampled after a 6-h fast or 3 h of refeeding (n = 16; 8 refed, 8 fasted; 4 female and 4 male per group).
 
-**(a)** *Flrt2* expression (log2 CPM of summed transcript counts) by diet and feeding state. Points, individual mice; bars, group means.
+**(a)** *Flrt2* expression (log2 CPM of summed transcript counts). Points, individual mice; bars, group means.
 **(b)** *Adgrl2-209* isoform fraction (transcript counts / *Adgrl2* gene counts) in the same mice.
-**(c, d)** Per-mouse relationship between *Flrt2* expression and the *Adgrl2-209* (c) or *Adgrl3-219* (d) isoform fraction. Lines, least-squares fit.
-- **Statistics:** in (a, b), *P* is for fasted vs refed from OLS adjusted for diet and sex. In (c, d), *r* is Pearson's correlation; partial *r* is computed on residuals after diet, sex and feeding state. *P* values are nominal.
-- **Result:** fasting lowers *Flrt2* (−0.20 log2; *P* = 3.6 × 10⁻⁴; 6th percentile genome-wide) and the *Adgrl2-209* fraction (*P* = 0.04). HFD changes neither *Flrt2* (*P* = 0.58) nor *Adgrl2* gene expression. Across mice, *Flrt2* correlates with the *Adgrl2-209* fraction (*r* = 0.41, *P* = 0.02; partial *r* = 0.31, *P* = 0.08), but not clearly with *Adgrl3-219*.
+**(c)** Per-mouse relationship between *Flrt2* expression and the *Adgrl2-209* fraction. Line, least-squares fit.
+- **Statistics:** in (a, b), *P* is for fasted vs refed from OLS adjusted for sex. In (c), *r* is Pearson's correlation; partial *r* is computed on residuals after feeding state and sex. *P* values are nominal.
+- **Result:** fasting lowers *Flrt2* (−0.21 log2, *P* = 0.02). The *Adgrl2-209* fraction is lower in fasted mice (−0.012, *P* = 0.22), and tracks *Flrt2* across mice (*r* = 0.40, *P* = 0.13).
 
 ### Notes for the authors (not part of the legend)
+- With HFD mice excluded, only the *Flrt2* effect is nominally significant; (b) and (c) are trends (n = 16). Pooled with HFD mice the same effects were *P* = 3.6 × 10⁻⁴ (*Flrt2*), 0.04 (*Adgrl2-209*) and *r* = 0.41, *P* = 0.02.
 - FLRT2 binds the N-terminal lectin/olfactomedin region, which the *Adgrl2-209* product (7TM + C-tail) lacks. The figure shows co-regulation, not ligand binding to the short form.
-- The correlation in (c) is largely carried by the fasting effect; within-group (partial) it is a trend only.
-- Replication in the CR / fasting datasets (GSE200820, GSE289833) is pending (script 25).
+- Replication in an independent fasting dataset (GSE289833, 18-h fast, hypothalamus and hippocampus) is pending (script 25).
