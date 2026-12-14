@@ -1,0 +1,4 @@
+gene	tid	start	end	strand	exons	key	Adipose - Subcutaneous	Brain - Anterior cingulate cortex (BA24)	Brain - Caudate (basal ganglia)	Brain - Cerebellar Hemisphere	Brain - Frontal Cortex (BA9)	Brain - Putamen (basal ganglia)	Breast - Mammary Tissue	Cells - Cultured fibroblasts	Heart - Atrial Appendage	Heart - Left Ventricle	K562/other	Liver	Lung	Muscle - Skeletal	Pancreas	total	rel5	short_3prime_start
+ADGRL2	15508111-7bc8-472d-9ac9-7f209aa04798	81800397	81992016	+	22	15508111-7bc8-472d-9ac9-7f209aa04798	8	12	9	43	79	39	9	982	423	110	0	211	762	42	4	2733	0.7186085631579789	True
+ADGRL2	ENST00000472424.1	81981853	81992422	+	5	ENST00000472424.1	14	31	14	48	162	127	22	1163	387	167	0	254	917	48	9	3363	0.9824267563429857	True
+ADGRL3	c9cbf68e-7acc-4e6e-85e3-5bab9474bf74_ENSG00000150471.16	61933843	61936253	+	3	c9cbf68e-7acc-4e6e-85e3-5bab9474bf74	0	0	0	5	4	4	0	0	0	0	0	0	0	1	0	14	0.8352526418045908	True

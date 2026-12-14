@@ -10,23 +10,49 @@ _First pass, Dec 2026. Scripts: `scripts/`; tables: `results/tables/`; figures: 
 | 2 | **Adipose ADGRL2 is lower in people with more adiposity and insulin resistance** | METSIM subcutaneous adipose, 770 men (GSE70353): ADGRL2 per SD of BMI −0.09 log2 (p=3e-12), WHR (p=7e-13), HOMA-IR (p=3e-14), triglycerides (p=5e-10), Matsuda +0.10 (p=6e-15). Both probes agree. This ranks in the top ~7% of the genome. ADGRL1, 3 and 4 show nothing comparable | Strong in one large cohort; did not replicate in a small one (see below) |
 | 3 | Human genetics points the same way for ADGRL2 | Open Targets genetic-association scores for ADGRL2: obesity 0.48, type 2 diabetes 0.39 | Supportive; locus-to-gene, not colocalised yet |
 | 4 | Ageing changes splice-site usage only modestly | Full-length isoform PSI (`gtex_splice_site_psi_age.tsv`): the ADGRL2 C-tail 43-aa exon and the ECD 13-aa insert (aa 595) fall with age in salivary gland, aorta and prostate (FDR<0.05). The ADGRL1 SSA insert (KVEQKV) is ~99% included in brain and drifts up by about 0.2%/decade | Statistically clear, biologically small |
+| 4b | **In ageing brain, the ADGRL2 7TM-region isoform signal rises relative to full-length** (see section below) | ADGRL2-212 fraction rises with age in 11/13 brain regions (FDR<0.05 in hypothalamus, BA9, cortex, substantia nigra). It holds at RIN ≥ 7 and exceeds the median of ~450 matched 3′ fragments in all 8 testable regions. Driver: full-length ADGRL2-205 falls while the 7TM-region signal is maintained | Real age effect beyond the degradation background; the exact transcript model is not yet validated |
 | 5 | Diet-induced obesity does not change hypothalamic latrophilins | GSE358479 (HFD vs LFD × sex × fasted/refed, n=31): no gene-level effect for Adgrl1–4, Flrt2/3 or Tenm2–4 (all p>0.1); no isoform-fraction effect (FDR>0.1); no diet×sex interaction | Clean negative |
 
 ## Caveats to read before following anything up
 
-- **Artefact trap in isoform data.** On raw GTEx transcript fractions, the strongest "age switch" in brain was full-length ADGRL2-205 going down while ADGRL2-212 went up (hypothalamus, BA9, hippocampus and substantia nigra; FDR<0.05). ADGRL3-201 also went up. But 212 and 201 are **5′-truncated fragments** (CDS start not defined; they cover only the 7TM and C-tail). A shift toward 3′ fragments in older donors is the classic sign of RNA degradation and 3′ bias, even after adjusting for RIN and ischemic time. I therefore treat it as likely artefact. Finding #4 uses only full-length isoforms.
+- **RNA degradation pushes short isoforms the same way as age.** Across the genome, 3′ fragments drift up with age and down with RIN. Any short-isoform age effect in GTEx has to be judged against that background, as in the section below. Finding #4 uses only full-length isoforms.
 - GTEx public metadata has 10-year age brackets and no BMI. BMI is under controlled access (dbGaP phs000424). With BMI, the METSIM result could be tested in GTEx adipose (n≈660).
 - The METSIM effect size is modest: about 6% lower expression per SD of BMI. Arner (GSE25401, 30 obese vs 26 non-obese women) points the same way for ADGRL2 but is not significant (p=0.44).
 - Arrays (METSIM, Arner) can't resolve isoforms, so the obesity side is gene-level only. Splicing in obesity is untested in humans.
 - ADGRL4/ELTD1 behaves like an endothelial gene: it changes with age in muscle, nerve and gonadal-fat vasculature (TMS GAT −0.23 log2 per 10 mo, FDR 8e-6). That is probably vascular remodelling, not latrophilin biology.
 
+## Short (7TM-region) ADGRL2/ADGRL3 isoforms in ageing brain
+
+**Why it matters.** ADGRL2-212 encodes only the 7TM and C-tail; ADGRL3-201 encodes GAIN + 7TM + C-tail. Both belong to the non-full-length isoform class that, in Cirl, regulates the full receptor (framework layer 5). A change with age in the short:full-length ratio would be a direct route for ageing to retune receptor signalling.
+
+**What the data show** (scripts 07–11; `fig4_short_isoform_vs_null.png`):
+
+| Test | Result |
+|---|---|
+| Abundance | Short-read RSEM assigns 212 about 64–71% of brain ADGRL2 and 201 about 63–75% of ADGRL3. That is the 94th–98th percentile among ~450 3′ fragments per region |
+| Age effect | The 212 fraction rises with age in 11/13 regions (t up to 2.9). In absolute TPM, 212 is flat while full-length 205 falls (BA9 p=1e-4, substantia nigra 4e-4, hippocampus 9e-4, hypothalamus 4e-3) |
+| Degradation control | With RIN ≥ 7 only, the age effect persists (BA9 p=0.006; hypothalamus, accumbens, caudate and putamen p<0.05). Against ~450 matched 3′ fragments per region, 212 sits at the 77th–98th percentile in all 8 regions where it passes filters. That is 8/8 above the null median, though regions share donors. Roughly half of the raw age effect is background (null median t ≈ 0.3–0.8 vs 212 t ≈ 1.1–2.9) |
+| ADGRL3-201 | Above the null median in 13/13 regions; strongest in substantia nigra (99th percentile) and hypothalamus |
+| Structure of 212 | Its first exon is the shared full-length exon (5′ end 20 bp inside it), so there is no separate promoter. It contains two exons absent from 205: a 45-bp cassette and an 18-bp micro-exon in the C-tail |
+| Long reads (GTEx v9 ONT, 92 samples) | Only 1 read matches 212's exact exon chain and 1 matches 201's. A FLAIR, TSS-filtered short ADGRL2 transcript does start inside the 7TM exon (chr1:81,981,853; same structure as GENCODE ADGRL2-218). It has about 2× the reads of full-length in brain (382 vs 182). In brain, ADGRL3 long reads are dominated by ADGRL3-215, the isoform with the alternative, PDZ-motif-less C-tail |
+| CAGE (FANTOM5 robust peaks) | No TSS at the 212, 218 or 201 start sites. There is a named internal promoter, **p8/p9@ADGRL2** (chr1:81,943,349–81,943,396), inside a mid-gene coding exon. From that TSS the first in-frame ATG is **Met285**, which would give a 1,175-aa receptor (285–1459) lacking the signal peptide, the lectin domain (teneurin site) and the N-terminal half of the olfactomedin domain (FLRT site region), with an out-of-frame uORF upstream |
+
+**Interpretation.**
+- The age-related shift toward the 7TM-region signal in human brain is real beyond the generic degradation background. It is driven by loss of full-length ADGRL2 with relative preservation of the C-terminal part.
+- Which molecule carries that signal is open. The GENCODE 212 model is not supported as a distinct transcript: no own TSS, and almost no long reads with its exon chain. Better candidates:
+  - (i) the TSS-supported 7TM-start transcript seen in long reads;
+  - (ii) the CAGE-backed p8/p9 internal promoter, a "ligand-blind" N-truncated receptor;
+  - (iii) differential decay of full-length mRNA 5′ ends with age, which would also change the ratio.
+- Settling this needs 5′-complete, brain-specific data: brain CAGE by age, or full-length Iso-Seq or ONT direct RNA from young vs old cortex. Protein-level validation is the endpoint: a 7TM/C-terminal-only ADGRL2 species on western blot with a C-terminal antibody, absent with an N-terminal one.
+
 ## How this ties back to the isoform framework
 
-- In brain ageing, the **amount** of ADGRL1/3 falls, while the **splice choice** (SSA, C-tail exons) is mostly preserved. That argues against an age-driven switch of ligand or G-protein mode, at least at bulk resolution.
+- In brain ageing, the **amount** of ADGRL1/3 falls, while the **splice choice** of full-length isoforms (SSA, C-tail exons) is mostly preserved. The ratio that does move is **full-length vs 7TM-region ADGRL2 (and ADGRL3)**, which is the isoform–isoform regulation layer (layer 5). If the short form tunes the full receptor as in Cirl, ageing would shift that balance toward the regulator.
 - In adipose, the clearest metabolic link is **ADGRL2**, the ubiquitous paralog, not the brain-restricted ADGRL1/3. Adipose ADGRL2 goes down with adiposity in peripheral tissue, and its locus has obesity and T2D genetic signal.
 
 ## Suggested next steps (ranked)
 
+0. **Short-isoform validation (brain ageing):** pin down the TSS and exon chain of the 7TM-region ADGRL2/ADGRL3 transcripts with 5′-complete long reads (Iso-Seq or ONT direct RNA) from young vs old cortex/hypothalamus. Test the p8/p9@ADGRL2 internal promoter with brain CAGE across age. Then look at protein with N- vs C-terminal antibodies.
 1. **ADGRL2 in adipose:** replicate in a second large cohort with BMI and RNA-seq (e.g. GTEx with dbGaP BMI, or AdipoGen/TwinsUK). Test eQTL–BMI GWAS colocalisation at ADGRL2. Check which adipose cell type expresses it with single-nucleus atlases (adipocyte vs ASPC vs endothelial).
 2. **RNA-seq adipose splicing vs BMI:** decide whether the ADGRL2 drop is uniform or isoform-specific (C-tail 43-aa exon, ICL3 16-aa cassette).
 3. **Brain ageing at cell-type level:** check whether the ADGRL1/3 decline is neuron loss or composition (normalise to neuronal markers, or use aged-brain snRNA-seq).
@@ -44,4 +70,4 @@ _First pass, Dec 2026. Scripts: `scripts/`; tables: `results/tables/`; figures: 
 | Hypothalamus HFD/LFD | GSE358479 | 31 | Diet-induced obesity, gene + transcript |
 
 Models: linear regression per tissue. GTEx covariates are sex, Hardy scale, ischemic time and RIN. Mouse covariates are sex, plus fasting state for the HFD study. METSIM is adjusted for age. FDR is Benjamini–Hochberg within each analysis.
-Reproduce: `scripts/00_download.sh DATA` → `01_gtex_age.py`, `02_annotate_isoforms.py`, `03_mouse_age.py`, `04_obesity.py`, `05_gtex_splice_sites.py`, `06_figures.py` (requires pandas, statsmodels, scipy, matplotlib, openpyxl).
+Reproduce: `scripts/00_download.sh DATA` → `01_gtex_age.py`, `02_annotate_isoforms.py`, `03_mouse_age.py`, `04_obesity.py`, `05_gtex_splice_sites.py`, `06_figures.py`; short-isoform follow-up: `07_fragment_null_select.py` (needs Ensembl 88 GTF), `08_adgrl2_212_robustness.py`, `09_fragment_null_test.py` (needs brain-column transcript stream, see script header), `10_longread_check.py` (GTEx v9 long-read files), `11_internal_promoter_orf.py`, `12_fig_short_isoform.py` (requires pandas, statsmodels, scipy, matplotlib, openpyxl).
