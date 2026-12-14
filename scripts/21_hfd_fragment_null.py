@@ -92,6 +92,8 @@ for lab, tv in contrasts:
         if c in s.index:
             rows.append(dict(contrast=lab, isoform=nm, t=s[c], null_n=len(null), null_median=null.median(),
                              pct=(null < s[c]).mean(), mean_frac=F[c].mean()))
+pd.concat([pd.DataFrame({"contrast": lab, "transcript": F.columns, "t": tv}) for lab, tv in contrasts]).to_csv(
+    out.replace(".tsv", "_all_t.tsv"), sep="\t", index=False)  # null + targets, for the journal figure (script 22)
 R = pd.DataFrame(rows)
 R.to_csv(out, sep="\t", index=False)
 pd.set_option("display.width", 200)
