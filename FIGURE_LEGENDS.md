@@ -37,17 +37,25 @@ Scripts: `09_fragment_null_test.py` and `21_hfd_fragment_null.py` (statistics); 
 
 ---
 
-## Figure Y. Fasting lowers hypothalamic *Flrt2* and the *Adgrl2* short-isoform fraction
+## Figure Y. *FLRT2* and the short *ADGRL2* isoform in brain ageing and fasting
 
-File: `results/figures/fig7_flrt2_short_isoform.{png,pdf}` (script 26). Mouse hypothalamus, GSE358479, low-fat-diet (10% kcal fat) mice only, sampled after a 6-h fast or 3 h of refeeding (n = 16; 8 refed, 8 fasted; 4 female and 4 male per group).
+File: `results/figures/fig7_flrt2_short_isoform.{png,pdf}` (scripts 26, 27).
 
-**(a)** *Flrt2* expression (log2 CPM of summed transcript counts). Points, individual mice; bars, group means.
-**(b)** *Adgrl2-209* isoform fraction (transcript counts / *Adgrl2* gene counts) in the same mice.
-**(c)** Per-mouse relationship between *Flrt2* expression and the *Adgrl2-209* fraction. Line, least-squares fit.
-- **Statistics:** in (a, b), *P* is for fasted vs refed from OLS adjusted for sex. In (c), *r* is Pearson's correlation; partial *r* is computed on residuals after feeding state and sex. *P* values are nominal.
-- **Result:** fasting lowers *Flrt2* (−0.21 log2, *P* = 0.02). The *Adgrl2-209* fraction is lower in fasted mice (−0.012, *P* = 0.22), and tracks *Flrt2* across mice (*r* = 0.40, *P* = 0.13).
+**(a, b) Ageing, human brain (GTEx v8; 139–255 donors per region).**
+**(a)** Age effect (*t*) on *FLRT2* expression (log2 TPM) and on the isoform fraction of *ADGRL2-212* and *ADGRL3-201*. Model: y ~ age + RIN + ischaemic time + sex + Hardy classification, per region. Shading, |*t*| < 1.96. *ADGRL2-212* is shown where it passes the expression filters (gene median TPM ≥ 5, mean fraction ≥ 0.05).
+**(b)** Per-region Pearson *r* between *FLRT2* expression and the short-isoform fraction, after removing RIN, ischaemic time, sex and Hardy classification.
+- **Result:** *FLRT2* falls with age in 10/13 regions (*P* < 0.01 in frontal cortex BA9, hippocampus, amygdala, hypothalamus and cerebellum), while the short-isoform fractions rise. Across donors, *FLRT2* is inversely correlated with both short-isoform fractions in nearly all regions (*r* = −0.08 to −0.41; strongest in hypothalamus and nucleus accumbens).
+
+**(c–e) Fasting, mouse hypothalamus (GSE358479; low-fat-diet mice, 6-h fast vs 3-h refeeding; n = 8 + 8, 4 female and 4 male per group).**
+**(c)** *Flrt2* expression (log2 CPM). **(d)** *Adgrl2-209* isoform fraction (transcript / gene counts). Points, mice; bars, means; *P*, fasted vs refed, OLS adjusted for sex.
+**(e)** Per-mouse *Flrt2* vs *Adgrl2-209* fraction; line, least-squares fit; partial *r* after feeding state and sex.
+- **Result:** fasting lowers *Flrt2* (−0.21 log2, *P* = 0.02); the *Adgrl2-209* fraction is lower (*P* = 0.22) and tracks *Flrt2* across mice (*r* = 0.40, *P* = 0.13).
+
+All *P* values are nominal.
 
 ### Notes for the authors (not part of the legend)
-- With HFD mice excluded, only the *Flrt2* effect is nominally significant; (b) and (c) are trends (n = 16). Pooled with HFD mice the same effects were *P* = 3.6 × 10⁻⁴ (*Flrt2*), 0.04 (*Adgrl2-209*) and *r* = 0.41, *P* = 0.02.
-- FLRT2 binds the N-terminal lectin/olfactomedin region, which the *Adgrl2-209* product (7TM + C-tail) lacks. The figure shows co-regulation, not ligand binding to the short form.
-- Replication in an independent fasting dataset (GSE289833, 18-h fast, hypothalamus and hippocampus) is pending (script 25).
+- **Opposite coupling.** *FLRT2* falls in both ageing and fasting, but the short-isoform fraction rises with age and falls with fasting. Across individuals the coupling is negative in human brain and positive in fasted mice. So *FLRT2* is not a simple co-regulator of the short isoform; the two states share the *FLRT2* drop but not the isoform response.
+- Adjusting the GTEx age model for *FLRT2* reduces the *ADGRL2-212* age effect only modestly (e.g. BA9 *t* 2.67 → 2.03; hypothalamus 2.67 → 2.20): *FLRT2* explains a small part of it.
+- Mouse ageing: hypothalamic *Flrt2* also tends to fall with age in the brain-region atlas (GSE212336; −0.06 log2 per 10 months, *P* = 0.08; thalamus −0.10, FDR 0.02; 10/15 regions negative). Isoform-level mouse ageing (GSE69952, 5 vs 15 months) is still being quantified.
+- With HFD mice excluded, panels (d, e) are trends (n = 16). Independent fasting replication (GSE289833, 18-h fast) is pending (script 25).
+- FLRT2 binds the N-terminal lectin/olfactomedin region, which the *ADGRL2-212*/*Adgrl2-209* product (7TM + C-tail) lacks.

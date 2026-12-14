@@ -1,7 +1,9 @@
 """Fasting, Flrt2 and the short Adgrl2 isoform in mouse hypothalamus (GSE358479, low-fat-diet mice only; HFD excluded).
-  a  Flrt2 expression (log2 CPM), refed vs fasted
-  b  Adgrl2-209 isoform fraction, refed vs fasted
-  c  Flrt2 vs Adgrl2-209 fraction per mouse
+  a  GTEx brain: age effect (t) on FLRT2 expression and on the ADGRL2-212 / ADGRL3-201 fraction (scripts/27, 09)
+  b  GTEx brain: per-region r between FLRT2 and the short-isoform fraction (technical covariates removed)
+  c  Flrt2 expression (log2 CPM), refed vs fasted
+  d  Adgrl2-209 isoform fraction, refed vs fasted
+  e  Flrt2 vs Adgrl2-209 fraction per mouse
 Statistics: OLS y ~ feeding state + sex; per-mouse Pearson r, raw and partial (residuals after state + sex).
 Adgrl3-219 is reported in the table only. Gene counts = sum of transcript counts (Ensembl 114 gene ids); genes with mean >= 20 counts.
 Usage: python scripts/26_fig_flrt2_short_isoform.py <Ensembl mouse GTF> <GSE358479 dir>
@@ -102,14 +104,51 @@ def scat(ax, v, ylab):
     ax.set_xlabel("$Flrt2$ (log$_2$ CPM)"); ax.set_ylabel(ylab)
 
 
-fig, axs = plt.subplots(1, 3, figsize=(7.0, 2.5), gridspec_kw=dict(width_ratios=[0.7, 0.7, 1.3]))
-strip(axs[0], "Flrt2", "$Flrt2$ (log$_2$ CPM)")
-strip(axs[1], "Adgrl2-209", "$Adgrl2$-209 fraction")
-scat(axs[2], "Adgrl2-209", "$Adgrl2$-209 fraction")
-axs[2].legend(loc="lower right", frameon=False, fontsize=7, handletextpad=0.1)
-for ax, l in zip(axs.flat, "abc"):
-    ax.text(-0.32 if l != "c" else -0.2, 1.12, l, transform=ax.transAxes, fontsize=11, fontweight="bold", va="bottom")
-fig.tight_layout(w_pad=2.0)
+# ---- ageing (human GTEx brain; scripts/27)
+A = pd.read_csv(f"{T}/gtex_flrt2_age_short_isoform.tsv", sep="\t").set_index("tissue")
+REG = [("Frontal Cortex (BA9)", "Frontal cortex (BA9)"), ("Cortex", "Cortex"), ("Anterior cingulate cortex (BA24)", "Anterior cingulate (BA24)"),
+       ("Hippocampus", "Hippocampus"), ("Amygdala", "Amygdala"), ("Hypothalamus", "Hypothalamus"),
+       ("Caudate (basal ganglia)", "Caudate"), ("Putamen (basal ganglia)", "Putamen"), ("Nucleus accumbens (basal ganglia)", "Nucleus accumbens"),
+       ("Substantia nigra", "Substantia nigra"), ("Cerebellum", "Cerebellum"), ("Cerebellar Hemisphere", "Cerebellar hemisphere"),
+       ("Spinal cord (cervical c-1)", "Spinal cord (C1)")]
+RED, BLUE, GREY = "#c0392b", "#2471a3", "#4d4d4d"
+SER = [("ADGRL2-212", RED, "D", 0.0), ("ADGRL3-201", BLUE, "o", 0.0)]
+
+
+def age_panel(ax):
+    y = np.arange(len(REG))
+    ax.scatter(A.loc[[r[0] for r in REG], "FLRT2_age_t"], y, marker="s", s=18, color=GREY, zorder=3, label="FLRT2", edgecolor="white", linewidth=0.4)
+    for lab, c, mk, _ in SER:
+        ax.scatter(A.loc[[r[0] for r in REG], f"{lab}_age_t"], y, marker=mk, s=18, color=c, zorder=3, label=lab, edgecolor="white", linewidth=0.4)
+    ax.axvline(0, color="black", lw=0.5, zorder=0); ax.axvspan(-1.96, 1.96, color="#f2f2f2", zorder=-1, lw=0)
+    ax.set_yticks(y, [r[1] for r in REG]); ax.set_ylim(len(REG) - 0.4, -0.6)
+    ax.set_xlabel("Age effect ($t$)")
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3, frameon=False, prop=dict(style="italic", size=7), handletextpad=0.1, columnspacing=0.8, borderaxespad=0.1)
+
+
+def corr_panel(ax):
+    y = np.arange(len(REG))
+    for lab, c, mk, _ in SER:
+        ax.scatter(A.loc[[r[0] for r in REG], f"{lab}_r_FLRT2"], y, marker=mk, s=18, color=c, zorder=3, edgecolor="white", linewidth=0.4)
+    ax.axvline(0, color="black", lw=0.5, zorder=0)
+    ax.set_yticks(y, []); ax.set_ylim(len(REG) - 0.4, -0.6)
+    ax.set_xlabel("$r$ (FLRT2 vs isoform fraction)")
+
+
+fig = plt.figure(figsize=(7.0, 6.0))
+gt = fig.add_gridspec(1, 2, left=0.25, right=0.98, top=0.95, bottom=0.53, width_ratios=[1.25, 0.75], wspace=0.06)
+gb = fig.add_gridspec(1, 3, left=0.08, right=0.98, top=0.36, bottom=0.07, width_ratios=[0.7, 0.7, 1.3], wspace=0.55)
+a1, a2 = fig.add_subplot(gt[0]), fig.add_subplot(gt[1])
+age_panel(a1); corr_panel(a2)
+c1, c2, c3 = fig.add_subplot(gb[0]), fig.add_subplot(gb[1]), fig.add_subplot(gb[2])
+strip(c1, "Flrt2", "$Flrt2$ (log$_2$ CPM)")
+strip(c2, "Adgrl2-209", "$Adgrl2$-209 fraction")
+scat(c3, "Adgrl2-209", "$Adgrl2$-209 fraction")
+c3.legend(loc="lower right", frameon=False, fontsize=7, handletextpad=0.1)
+for ax, l in [(a1, "a"), (a2, "b"), (c1, "c"), (c2, "d"), (c3, "e")]:
+    x0 = ax.get_position().x0
+    fig.text(0.005 if l in "ac" else x0 - (0.03 if l == "b" else 0.07), ax.get_position().y1 + (0.045 if l in "ab" else 0.05),
+             l, fontsize=11, fontweight="bold", va="bottom")
 for ext in ("png", "pdf"):
     fig.savefig(f"{FIG}/fig7_flrt2_short_isoform.{ext}", dpi=300, bbox_inches="tight")
 print("saved")
