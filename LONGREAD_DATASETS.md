@@ -42,3 +42,19 @@ Reads were classed as full-length (≥ 20 exons) or short 3′ (2–8 exons), th
 2. **Ask Rehman/Sen (bioRxiv 2025)** for the TSS-resolved data. Their main finding is age-related TSS switching, which is exactly the mechanism a 7TM-start isoform would need.
 3. **Use human DLPFC direct-RNA nanopore (ENCODE4)** to test whether 7TM-start ADGRL2 molecules exist in vivo without cDNA truncation (aged donors only).
 4. **Adgrl2 is too lowly expressed** for whole-transcriptome long reads to have power. A **targeted long-read amplicon or capture** design (like the IsoLamp approach, Genome Biol 2025) on young vs old cortex/hypothalamus would give hundreds to thousands of reads per sample.
+
+## Obesity / metabolic long-read datasets
+
+There is no public long-read dataset of adipose (or hypothalamus) in obesity with enough depth for Adgrl2.
+
+| Accession | Design | Platform | Adgrl2 usable? |
+|---|---|---|---|
+| GSE267281 | Mouse, 8 tissues incl. white and brown adipose, fed vs 24 h fasted (n=1 pooled library per state) | ONT direct RNA (GridION) | **No.** Adgrl2 has 31 reads across all 16 libraries: 4 in WAT, 1 in BAT. Adgrl4 is better covered (WAT fasted 26 vs fed 7 reads) |
+| GSE248966 (Li et al. 2025 Cell Metab, doi:10.1016/j.cmet.2025.01.009) | Nutrient-responsive isoform usage | PacBio Sequel II only for one cynomolgus reference per tissue (liver, muscle, oWAT, sWAT); all conditions are Illumina | No condition contrast in long reads |
+| GSE212574, GSE296616 | Mouse BAT / eWAT, cold vs control | ONT | Not checked; adipose Adgrl2 expected to be as shallow as GSE267281 |
+
+**What does work for obesity is short-read RNA-seq at gene level** (script 17, `adipose_rnaseq_obesity_adgrl.tsv`):
+- **METSIM RNA-seq (GSE135134, 434 men):** ADGRL2 replicates the array result, at −0.07 log2 per SD of BMI (p=9e-6). ADGRL1 and ADGRL4 are null.
+- **DiOGenes (GSE141221):** ADGRL1 falls −0.27 log2 during an 8-week 800 kcal/d diet (paired n=220, p=1e-16) and rebounds during weight maintenance. ADGRL2 is unchanged by the diet.
+
+The raw DiOGenes reads (SRP234079, ~1,000 adipose samples) are the best public route to **ADGRL2 splice-junction usage vs adiposity and weight loss**. That needs alignment of the ADGRL2 locus reads only, as done here for GSE233836.
