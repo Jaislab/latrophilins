@@ -116,7 +116,7 @@ for g in ["Adgrl1", "Adgrl2", "Adgrl3"]:
     txs = [t for t in tx2g[tx2g == gid].index if t in T.index]
     sub = T.loc[txs]; frac = sub / sub.sum()
     for t in txs:
-        if frac.loc[t].mean() < 0.05: continue
+        if frac.loc[t].mean() < 0.05 and not t.startswith("ENSMUST00000198139"): continue  # always test Adgrl2-209 (short 7TM isoform)
         d = md.copy(); d["y"] = frac.loc[t].values
         mm = smf.ols("y ~ C(diet) + C(sex) + C(state)", data=d).fit()
         k = [x for x in mm.params.index if x.startswith("C(diet)")][0]

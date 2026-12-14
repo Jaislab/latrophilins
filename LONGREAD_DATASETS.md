@@ -36,9 +36,18 @@ Reads were classed as full-length (≥ 20 exons) or short 3′ (2–8 exons), th
 - **Total Adgrl2** is lower in aged cortex (31 → 15 reads per million), matching the short-read finding that full-length expression falls.
 - **Limits:** counts are very low (Adgrl2: 5–36 reads per library). The short class is defined by exon count, not by an exact TSS. cDNA Iso-Seq is itself prone to 5′ truncation. So this is consistent with GTEx but not decisive.
 
+## GSE233836: mouse whole brain ONT, 6 vs 24 mo (scripts 15–16)
+
+All reads from 8 runs (SRR24781611–18; 4 × 24 mo, 4 × 6 mo) were aligned with minimap2 (splice preset) to the Adgrl2 locus (GRCm39). Tables: `gse233836_adgrl2_reads.tsv`, `gse233836_adgrl2_per_run.tsv`.
+
+- **Too few informative reads.** There are 196 Adgrl2 reads (116 at 6 mo, 80 at 24 mo); 149 cover only the 3′ UTR (reads average ~0.7–1 kb).
+- **No short-isoform 5′ ends.** 11 reads reach the exon where Adgrl2-209 starts. 10 continue upstream into full-length exons. The one that stops there (6 mo) runs on into the intron, so it is pre-mRNA rather than a 209 5′ end. That gives 0/6 at 24 mo and 0/5 at 6 mo with a 209-type 5′ end.
+- **Micro-exon.** 3 reads use the 209 18-bp micro-exon (1 at 6 mo, 2 at 24 mo). 2 of them are full-length molecules, so in brain the micro-exon is a C-tail splice choice of full-length Adgrl2 too.
+- **Verdict:** this cDNA ONT dataset cannot test the ageing shift (power ≈ 0). It neither supports nor excludes a distinct 7TM-start transcript.
+
 ## Recommended next step
 
-1. **GSE233836** (ONT, 6 vs 24 mo): realign or reuse the processed data, and look for reads starting in the 7TM exon vs the full-length start.
+1. ~~GSE233836~~ done (above): too shallow. Any whole-transcriptome long-read set will be.
 2. **Ask Rehman/Sen (bioRxiv 2025)** for the TSS-resolved data. Their main finding is age-related TSS switching, which is exactly the mechanism a 7TM-start isoform would need.
 3. **Use human DLPFC direct-RNA nanopore (ENCODE4)** to test whether 7TM-start ADGRL2 molecules exist in vivo without cDNA truncation (aged donors only).
 4. **Adgrl2 is too lowly expressed** for whole-transcriptome long reads to have power. A **targeted long-read amplicon or capture** design (like the IsoLamp approach, Genome Biol 2025) on young vs old cortex/hypothalamus would give hundreds to thousands of reads per sample.
