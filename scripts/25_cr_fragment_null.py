@@ -11,6 +11,7 @@ applied within each dataset/tissue.
   GSE289833  8-wk male: 18-h fasted vs fed, hypothalamus and hippocampus (n=3 per group)
   GSE236077  male C57BL/6 on chow: 16-h (pair-housed) or 24-h (single-housed) fast vs chow, 5 brain regions each
              (Todorov et al. 2024 Sci Data; authors' QC 'ok' samples only; HFD arm not used; first 8M read pairs)
+  GSE96627   male C57BL/6 on chow: 24-h fast vs ad lib, laser-captured ARC / PVN / VMH / DMH (n=4-6; all reads)
 Usage: python scripts/25_cr_fragment_null.py <Ensembl mouse GTF> <cr data dir> <out tsv>
 """
 import sys, os, gzip, re
@@ -89,6 +90,10 @@ for dur in ("16 h", "24 h"):
     CON.append(("GSE236077 chow", f"Fasted {dur} vs chow, all regions (adj. region)", lambda s, du=dur: (s.gse == "GSE236077") & (s["experiment group"] == du), "treatment", "fasted", ["tissue"]))
 for tis in ["hypothalamus", "hippocampus"]:
     CON.append(("GSE236077 chow", f"Fasted 16+24 h vs chow, {tis} (adj. study)", lambda s, t=tis: (s.gse == "GSE236077") & (s.tissue == t), "treatment", "fasted", ["experiment group"]))
+
+for nuc in ["ARC", "PVN", "VMH", "DMH"]:
+    CON.append(("GSE96627 chow nuclei", f"Fasted 24 h vs fed, {nuc}", lambda s, t=nuc: (s.gse == "GSE96627") & (s.tissue == t), "treatment", "fasted", []))
+CON.append(("GSE96627 chow nuclei", "Fasted 24 h vs fed, all nuclei (adj. nucleus)", lambda s: s.gse == "GSE96627", "treatment", "fasted", ["tissue"]))
 
 rows, allt, grows = [], [], []
 SYM = {}

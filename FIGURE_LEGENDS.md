@@ -109,3 +109,15 @@ File: `results/figures/fig8_adgrl_qtl_coloc.{png,pdf}` (scripts 23, 28, 29; Open
 - The HDL signal is poorly resolved: its credible set spans ~130 kb with no variant above PIP 0.05, so the variant-level overlap (eCAVIAR CLPP 0.01) is weak even though COLOC H4 is high. Treat it as a shared locus, not a shared causal variant; effect directions are not consistent across HDL studies.
 - The plasma FLRT2 and latrophilin-3 signals are protein-level GWAS (pQTL) traits; an *ADGRL3* eQTL colocalising with circulating FLRT2 (a different chromosome) points to receptor–ligand coupling in blood, e.g. complex formation or shedding.
 - These are germline QTLs; they show that the C-tail transcript class is genetically regulated and linked to lipid traits, not that fasting or ageing act through it.
+
+## Figure Z. Fasting on chow raises the *Adgrl2* short isoform in the arcuate nucleus
+
+**a**, *Adgrl2-209* (short isoform) as a percentage of all *Adgrl2* reads in laser-captured hypothalamic nuclei from male C57BL/6 mice on chow, fed ad libitum (light) or fasted for 24 h (dark). Each point is one mouse. **b**, Per-mouse log2(full-length / short) for *Adgrl2*, centred on the mean of fed mice in the same nucleus; the top axis gives the fold change. Boxes show median and interquartile range; whiskers span the full range. P values are from OLS (fasted vs fed) within each nucleus.
+
+Data: GSE96627 (NuGEN Ovation RNA-Seq V2, 50-bp single-end, 13–21 M reads; all reads quantified with salmon against Ensembl 114 GRCm39). n (fed/fasted): ARC 5/5, PVN 6/5, VMH 3/6.
+
+*Author notes (not for publication):*
+- ARC: 9.7% → 17.9% short (Δ +9.6 percentage points, 95% CI 1.9–17.3, P = 0.021; Mann–Whitney P = 0.032; P = 0.045 without the lowest-depth fed mouse, ARC-Fed-1). Among 312 transcriptome-wide 3′-fragment isoforms, *Adgrl2-209* ranks in the top 0.6% for fasting-induced increase (t = 2.87; null median t = −0.12), so this is not a global 3′-bias effect. Total *Adgrl2* and *Flrt2* are unchanged in the ARC.
+- PVN and VMH: no change. DMH (n = 9) not yet quantified.
+- *Adgrl3-219* is not shown: salmon cannot resolve it from other *Adgrl3* models in 50-bp reads (several samples get 0 reads).
+- The fasting response is opposite to the non-significant shift towards full-length in GSE358479 LFD whole hypothalamus (fasted vs refed). Whole-hypothalamus data would dilute an ARC-specific change.
