@@ -129,9 +129,9 @@ Data: GSE96627 (NuGEN Ovation RNA-Seq V2, 50-bp single-end, 13–21 M reads; all
 Data: GTEx v8 transcript TPM. GSE212336 (Hahn et al. 2023): male and female C57BL/6JN; 26–28-month mice are males only. Smart-seq2 full-length libraries, 150-bp paired-end. All reads per sample were quantified with salmon 1.10 against the *Adgrl1–3* transcripts (Ensembl 114 GRCm39); this gives the same *Adgrl2* counts as the whole-transcriptome index. Full-length = complete protein-coding models, as in Figure X.
 
 *Author notes (not for publication):*
-- Mouse, pooled reads: 3 mo ≈ 4.5% short; 12–15 mo 11.9%; 18–21 mo 11.3%; 26–28 mo 14.1%. Full-length : short falls ×0.29–0.37 vs 3 mo (bootstrap P = 0.017–0.025). Per-mouse % short rises by 5–8 percentage points (P = 0.05–0.07 per group; trend 0.29 points per month, P = 0.037; ratio trend P = 0.03).
+- Mouse, pooled reads: 3 mo 4.5% short; 12–15 mo 10.3%; 18–21 mo 9.8%; 26–28 mo 11.8%. Full-length : short falls ×0.36–0.44 vs 3 mo (bootstrap P = 0.026–0.041). Per-mouse log2 ratio falls in every older group (P = 0.014–0.021; trend P = 0.015). Per-mouse % short rises by 4.5–6 percentage points (P = 0.07–0.08 per group; trend 0.23 points per month, P = 0.059).
 - Human, the same measures: 20–49 → 60–79 y, ×0.61 (P = 0.0005); +7.6 points short (P = 0.007).
 - Same direction in both species; the mouse effect is larger in fold terms, but the mouse short-isoform fraction starts far lower (about 5% vs about 60%).
-- Mouse counts are low: about 250 *Adgrl2* reads per sample (median), and 11 of 42 mice have 0 short-isoform reads (5 of 9 at 3 months). Pooled-read fold changes are therefore the primary mouse measure.
+- Mouse counts are low: about 250 *Adgrl2* reads per sample (median), and 12 of 48 mice have 0 short-isoform reads (5 of 9 at 3 months). Pooled-read fold changes are therefore the primary mouse measure.
 - No transcriptome-wide 3′-fragment control was run for mouse (targeted index); the human result passes that control (Figure 4).
-- 42 of 55 hypothalamus samples quantified so far; the remaining samples (mostly 15 and 18 months) are still running.
+- 48 of 55 hypothalamus samples quantified (all 3-month mice included); 7 downloads did not complete within the compute window (SRR21355514, -515, -526, -530, -808, -809, -820).
