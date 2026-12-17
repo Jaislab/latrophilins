@@ -37,6 +37,31 @@ Scripts: `09_fragment_null_test.py` and `21_hfd_fragment_null.py` (statistics); 
 
 ---
 
+## Figure X (ageing, human + mouse). The short *ADGRL2* isoform rises with age in human brain and mouse hypothalamus, beyond a matched transcriptome-wide background
+
+Files: `results/figures/fig4_human_mouse_age.{pdf,png}` (a + b); mouse panel alone: `fig4_mouse_hypothalamus_journal.{pdf,png}`. Script: `35_fig_mouse_ageing_fragment_null.py`.
+
+**Figure X. Ageing shifts latrophilin transcripts toward the short *ADGRL2* isoform in human brain and mouse hypothalamus, beyond a matched transcriptome-wide background.**
+
+**(a)** Human GTEx v8 brain, as Figure X (a).
+
+**(b)** Effect of age on the isoform fraction of *Adgrl2-209* (ENSMUST00000198139; orthologous to *ADGRL2-212*) and *Adgrl3-219* (ENSMUST00000124117) in mouse hypothalamus (GSE212336; Hahn et al. 2023).
+- **Design:** C57BL/6JN mice of both sexes aged 3 (n = 9), 12–15 (n = 19), 18–21 (n = 21) and 26–28 months (n = 6; males only). Smart-seq2 bulk libraries, 150-bp paired-end.
+- **Quantification:** all reads per sample (median 20 million read pairs) quantified with salmon 1.10 against every Ensembl 114 (GRCm39) transcript of the 848 genes that carry a background fragment, plus *Adgrl1–3*.
+- **Isoform fraction:** transcript reads divided by gene reads.
+- **Model:** fraction ~ age + sex, fitted by OLS. Top row: age in months (all 55 mice). Other rows: each age group vs 3 months.
+- **Background (boxes):** 184 matched 3′-fragment transcripts, selected and filtered as in Figure X (b).
+- **Result:** the *Adgrl2-209* fraction rises with age in every contrast (*t* = 1.4–1.9), at the 90th–96th percentile of the background (age, continuous: *t* = 1.9, 96th percentile). *Adgrl3-219* lies within the background (9th–71st percentile).
+
+**Common elements:** as Figure X.
+
+### Notes for the authors (not part of the legend)
+- **Mouse effect is modest per contrast.** The 3-month group has only 9 mice, and *Adgrl2-209* has few reads per mouse (0–20). The direction is consistent across all age contrasts, and the pooled-read fold change (Figure V) is ×0.36–0.44 full-length : short vs 3 months.
+- **Same direction in both species for *ADGRL2*.** *ADGRL3* does not replicate in mouse; the *Adgrl3-219* model is poorly resolved by short reads.
+- **Reduced index.** The background genes and latrophilins were quantified without the rest of the transcriptome, so a few reads from other genes may be misassigned. Fractions are computed within genes, which limits the effect.
+
+---
+
 ## Figure X — supplement. Short-isoform percentages and shifts in the full-length : short ratio
 
 Files: `results/figures/fig_short_isoform_percent_ratio.{pdf,png}`. Per-group medians are in `results/tables/short_isoform_percent_ratio_summary.tsv`; ratio-shift estimates are in `results/tables/short_isoform_ratio_shift.tsv`.
