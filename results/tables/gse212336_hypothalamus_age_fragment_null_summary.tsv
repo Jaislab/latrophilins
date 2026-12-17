@@ -1,0 +1,9 @@
+contrast	isoform	t	n_null	null_median	pct_null_ge	n
+Age (months)	Adgrl2-209	1.624	179	-0.07763	6.704	17
+Age (months)	Adgrl3-219	-0.7936	179	-0.07763	78.77	17
+12–15 mo vs 3 mo	Adgrl2-209	0.4148	179	0.0699	38.55	9
+12–15 mo vs 3 mo	Adgrl3-219	-1.846	179	0.0699	96.09	9
+18–21 mo vs 3 mo	Adgrl2-209	3.301	179	0.05722	0.5587	9
+18–21 mo vs 3 mo	Adgrl3-219	-0.9929	179	0.05722	79.89	9
+26–28 mo vs 3 mo	Adgrl2-209	0.3825	179	-0.0364	31.84	9
+26–28 mo vs 3 mo	Adgrl3-219	-2.504	179	-0.0364	96.65	9
