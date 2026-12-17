@@ -40,7 +40,7 @@ cand_all = sorted(set(frag.transcript) | set(TARGET))
 
 # ---- samples and quantification
 S = pd.read_csv(f"{D}/samples_gse212336_hyp.tsv", sep="\t")
-S = S[[os.path.exists(f"{D}/quant_null/{r}/quant.sf") for r in S.Run]].set_index("Run")
+S = S[[os.path.getsize(f"{D}/quant_null/{r}/spots.txt") > 0 if os.path.exists(f"{D}/quant_null/{r}/spots.txt") else False for r in S.Run]].set_index("Run")
 X = pd.DataFrame({r: pd.read_csv(f"{D}/quant_null/{r}/quant.sf", sep="\t", index_col=0, usecols=["Name", "NumReads"]).NumReads for r in S.index})
 X.index = X.index.str.split(".").str[0]; X = X[X.index.isin(tx2g.index)]
 S["grp"] = S.age.map({3: "3 mo", 12: "12–15 mo", 15: "12–15 mo", 18: "18–21 mo", 21: "18–21 mo", 26: "26–28 mo", 28: "26–28 mo"})
