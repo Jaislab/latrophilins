@@ -110,6 +110,10 @@ File: `results/figures/fig8_adgrl_qtl_coloc.{png,pdf}` (scripts 23, 28, 29; Open
 - The plasma FLRT2 and latrophilin-3 signals are protein-level GWAS (pQTL) traits; an *ADGRL3* eQTL colocalising with circulating FLRT2 (a different chromosome) points to receptor–ligand coupling in blood, e.g. complex formation or shedding.
 - These are germline QTLs; they show that the C-tail transcript class is genetically regulated and linked to lipid traits, not that fasting or ageing act through it.
 
+## Figure V′. Human and mouse hypothalamus shift toward the *ADGRL2* short isoform with age (single panel)
+
+Fold change in the short : full-length ratio of *ADGRL2* in older vs the youngest age group, for human hypothalamus (GTEx v8; *ADGRL2*-212, vs 20–49 y; magenta diamonds) and mouse hypothalamus (GSE212336; *Adgrl2*-209, vs 3 months; blue circles). Ratios are computed from expression summed over individuals in each group; bars are bootstrap 95% CIs (2,000 resamples of individuals) and P values are two-sided bootstrap. Values > 0 (fold > 1) mean a higher share of the short isoform. n: human 25 / 60 / 117 donors; mouse 9 / 17 / 16 / 6 mice. Same data as Figure V b, d.
+
 ## Figure W. Fasting on chow raises the *Adgrl2* short isoform in the arcuate nucleus
 
 **a**, *Adgrl2-209* (short isoform) as a percentage of all *Adgrl2* reads in laser-captured hypothalamic nuclei from male C57BL/6 mice on chow, fed ad libitum (light) or fasted for 24 h (dark). Each point is one mouse. **b**, Per-mouse log2(full-length / short) for *Adgrl2*, centred on the mean of fed mice in the same nucleus; the top axis gives the fold change. Boxes show median and interquartile range; whiskers span the full range. P values are from OLS (fasted vs fed) within each nucleus.
